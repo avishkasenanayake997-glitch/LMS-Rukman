@@ -40,6 +40,17 @@ STUDENTS = {
 	"chamara": ("chamara@example.com", "චාමර", "වික්‍රමසිංහ"),
 }
 
+# Sign-up details for the demo students (Student Profile). Numbers are made up.
+STUDENT_DETAILS = {
+	"kasun": ("199512345678", "0771234501", "0771234501", "අංක 24, ගාලු පාර, පානදුර"),
+	"nadeesha": ("987654321V", "0712345602", "0762345602", "අංක 8/1, මහනුවර පාර, කෑගල්ල"),
+	"tharindu": ("199823456789", "0703456703", None, "අංක 112, පොළොන්නරුව පාර, දඹුල්ල"),
+	"ishara": ("200056789012", "0754567804", "0754567804", "අංක 3, පන්සල පාර, මාතර"),
+	"dilini": ("975432109V", "0725678905", "0775678905", "අංක 56/A, නුවර පාර, කුරුණෑගල"),
+	"chamara": ("199367890123", "0786789006", None, "අංක 19, මුහුදු පාර, හලාවත"),
+}
+STUDENT_IMG = "/assets/rukman_classes/img/demo/students"
+
 
 # ---------------------------------------------------------------------------
 # Lesson content helpers (Editor.js format used by Frappe Learning)
@@ -249,6 +260,8 @@ def setup():
 	frappe.db.commit()
 	add_student_progress(studs["kasun"], courses["iq"], quizzes["iq-series"])
 	add_notifications(studs["kasun"], lect["rukman"], batches)
+	for key, email in studs.items():
+		ensure_student_profile(key, email)
 	hide_sample_content()
 	frappe.db.set_single_value("Website Settings", "app_name", "Rukman Classes")
 	frappe.db.commit()
@@ -278,6 +291,34 @@ def ensure_user(email, first, last, roles, image=None, bio=None):
 	from frappe.utils.password import update_password
 	update_password(email, DEMO_PASSWORD)
 	return email
+
+
+def ensure_student_profile(key, email):
+	"""Approved Student Profile + avatar + login mobile number, as if the student signed up."""
+	nic, mobile, whatsapp, address = STUDENT_DETAILS[key]
+	user = frappe.get_doc("User", email)
+	user.mobile_no = mobile
+	user.user_image = f"{STUDENT_IMG}/{key}.webp"
+	user.save()
+	values = {
+		"user": email,
+		"status": "Approved",
+		"full_name": user.full_name,
+		"nic": nic,
+		"username": user.username,
+		"email": email,
+		"mobile_no": mobile,
+		"whatsapp_no": whatsapp,
+		"address": address,
+		"photo": user.user_image,
+		"approved_by": "rukman@example.com",
+	}
+	name = frappe.db.get_value("Student Profile", {"user": email})
+	profile = frappe.get_doc("Student Profile", name) if name else frappe.new_doc("Student Profile")
+	profile.update(values)
+	profile.approved_on = profile.approved_on or frappe.utils.now_datetime()
+	profile.save()
+	profile.db_set("owner", email, update_modified=False)
 
 
 def ensure_quiz(key, title, questions):

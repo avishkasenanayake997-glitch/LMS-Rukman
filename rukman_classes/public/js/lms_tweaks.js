@@ -103,4 +103,187 @@
 			})
 		})
 	}).observe(root, { childList: true, subtree: true, characterData: true })
+	/* ---- Student details card on the profile page (/lms/user/<username>).
+	   Data: rukman_classes.profile.get_student_details (only the student and admins get any). */
+
+	var ICON = {
+		id: '<path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/>',
+		user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+		at: '<circle cx="12" cy="12" r="4"/><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"/>',
+		phone: '<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>',
+		wa: '<path d="M3 21l1.65-4.7A9 9 0 1 1 7.7 19.35z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',
+		mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
+		pin: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+		cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+		book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+		edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+		lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+	}
+	function icon(name) {
+		return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ICON[name] + '</svg>'
+	}
+	function esc(v) {
+		return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+			return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+		})
+	}
+	var STATUS = {
+		'Approved': ['අනුමතයි', 'ok'],
+		'Pending Approval': ['අනුමැතිය බලාපොරොත්තුවෙන්', 'wait'],
+		'Rejected': ['ප්‍රතික්ෂේපිතයි', 'no'],
+	}
+	var MONTHS = ['ජනවාරි', 'පෙබරවාරි', 'මාර්තු', 'අප්‍රේල්', 'මැයි', 'ජූනි', 'ජූලි', 'අගෝස්තු', 'සැප්තැම්බර්', 'ඔක්තෝබර්', 'නොවැම්බර්', 'දෙසැම්බර්']
+	function siDate(iso) {
+		var d = new Date(iso + 'T00:00:00')
+		return isNaN(d) ? iso : d.getFullYear() + ' ' + MONTHS[d.getMonth()] + ' ' + d.getDate()
+	}
+	function waLink(n) {
+		return 'https://wa.me/94' + String(n).replace(/^0/, '')
+	}
+
+	var profileCache = {}
+	function profileUsername() {
+		var m = location.pathname.match(/^\/[^/]+\/user\/([^/]+)/)
+		return m ? decodeURIComponent(m[1]) : null
+	}
+	function loadDetails(username, fresh) {
+		if (!fresh && profileCache[username]) return profileCache[username]
+		profileCache[username] = fetch(
+			'/api/method/rukman_classes.profile.get_student_details?username=' + encodeURIComponent(username),
+			{ headers: { Accept: 'application/json' } }
+		)
+			.then(function (r) { return r.ok ? r.json() : {} })
+			.then(function (r) { return r.message || null })
+			.catch(function () { return null })
+		return profileCache[username]
+	}
+
+	function item(iconName, label, value, wide) {
+		return '<div class="rk-pitem' + (wide ? ' rk-pwide' : '') + '"><span class="rk-pico">' + icon(iconName) +
+			'</span><div><dt>' + label + '</dt><dd>' + value + '</dd></div></div>'
+	}
+
+	function renderCard(d, username) {
+		var st = STATUS[d.status] || [d.status, 'wait']
+		var phone = '<a href="tel:' + esc(d.mobile_no) + '">' + esc(d.mobile_no) + '</a>'
+		var wa = d.whatsapp_no
+			? '<a href="' + waLink(d.whatsapp_no) + '" target="_blank" rel="noopener">' + esc(d.whatsapp_no) + '</a>'
+			: '<span class="rk-muted">—</span>'
+		var batches = d.batches.length
+			? d.batches.map(function (b) {
+				var code = (b.title.match(/\(([A-Z]+)\)\s*$/) || [])[1]
+				return '<a class="rk-chip" href="/' + location.pathname.split('/')[1] + '/batches/' + encodeURIComponent(b.name) + '">' +
+					(code ? '<b>' + esc(code) + '</b>' : '') + esc(b.title.replace(/\s*\([A-Z]+\)\s*$/, '')) + '</a>'
+			}).join('')
+			: '<span class="rk-muted">තවම පන්තියකට ලියාපදිංචි වී නැත.</span>'
+
+		var card = document.createElement('section')
+		card.id = 'rk-profile-card'
+		card.dataset.user = username
+		card.innerHTML =
+			'<header class="rk-phead">' +
+				'<div><h2>ශිෂ්‍ය තොරතුරු</h2><p><span class="rk-pid">' + esc(d.id) + '</span>' +
+				'<span class="rk-pstatus rk-' + st[1] + '">' + st[0] + '</span></p></div>' +
+				(d.is_self ? '<button type="button" class="rk-pedit">' + icon('edit') + '<span>විස්තර වෙනස් කරන්න</span></button>' : '') +
+			'</header>' +
+			'<div class="rk-pstats">' +
+				'<div><b>' + d.batches.length + '</b><span>පන්ති</span></div>' +
+				'<div><b>' + d.course_count + '</b><span>පාඨමාලා</span></div>' +
+				'<div><b>' + esc(siDate(d.member_since)) + '</b><span>සාමාජිකත්වය</span></div>' +
+			'</div>' +
+			'<dl class="rk-pgrid">' +
+				item('user', 'සම්පූර්ණ නම', esc(d.full_name)) +
+				item('id', 'ජා.හැ. අංකය', esc(d.nic)) +
+				item('phone', 'ජංගම අංකය', phone) +
+				item('wa', 'WhatsApp', wa) +
+				item('at', 'පරිශීලක නාමය', esc(d.username)) +
+				item('mail', 'ඊමේල්', d.email ? esc(d.email) : '<span class="rk-muted">—</span>') +
+				item('pin', 'ලිපිනය', esc(d.address), true) +
+			'</dl>' +
+			'<div class="rk-pbatches"><h3>' + icon('book') + 'මගේ පන්ති</h3><div>' + batches + '</div></div>' +
+			(d.is_self ? '<p class="rk-pnote">' + icon('lock') + 'නම හෝ ජා.හැ. අංකය වෙනස් කිරීමට පරිපාලක අමතන්න.</p>' : '')
+
+		var edit = card.querySelector('.rk-pedit')
+		if (edit) edit.addEventListener('click', function () { openEditor(d, username) })
+		return card
+	}
+
+	function openEditor(d, username) {
+		var wrap = document.createElement('div')
+		wrap.className = 'rk-modal'
+		wrap.innerHTML =
+			'<form class="rk-modal-box" novalidate>' +
+				'<h3>සම්බන්ධතා විස්තර</h3>' +
+				'<label>ජංගම අංකය *<input name="mobile_no" type="tel" value="' + esc(d.mobile_no) + '" maxlength="15"><small></small></label>' +
+				'<label>WhatsApp අංකය<input name="whatsapp_no" type="tel" value="' + esc(d.whatsapp_no || '') + '" maxlength="15"><small></small></label>' +
+				'<label>ලිපිනය *<textarea name="address" rows="3" maxlength="300">' + esc(d.address) + '</textarea><small></small></label>' +
+				'<div class="rk-modal-actions"><button type="button" class="rk-btn-ghost">අවලංගු කරන්න</button>' +
+				'<button type="submit" class="rk-btn-solid">සුරකින්න</button></div>' +
+			'</form>'
+		function close() { wrap.remove() }
+		wrap.addEventListener('click', function (e) { if (e.target === wrap) close() })
+		wrap.querySelector('.rk-btn-ghost').addEventListener('click', close)
+		wrap.querySelector('form').addEventListener('submit', function (e) {
+			e.preventDefault()
+			var form = e.target
+			var save = form.querySelector('.rk-btn-solid')
+			form.querySelectorAll('small').forEach(function (s) { s.textContent = '' })
+			save.disabled = true
+			fetch('/api/method/rukman_classes.profile.update_my_details', {
+				method: 'POST',
+				body: new FormData(form),
+				headers: { Accept: 'application/json', 'X-Frappe-CSRF-Token': window.csrf_token || '' },
+			})
+				.then(function (r) { return r.json() })
+				.then(function (r) {
+					var res = r.message || {}
+					if (!res.ok) {
+						Object.keys(res.errors || { mobile_no: 'අසාර්ථකයි. නැවත උත්සාහ කරන්න.' }).forEach(function (k) {
+							var input = form.querySelector('[name="' + k + '"]')
+							if (input) input.parentNode.querySelector('small').textContent = (res.errors || {})[k] || 'අසාර්ථකයි.'
+						})
+						return
+					}
+					close()
+					var old = document.getElementById('rk-profile-card')
+					if (old) old.remove()
+					loadDetails(username, true)
+					syncProfileCard()
+				})
+				.finally(function () { save.disabled = false })
+		})
+		document.body.appendChild(wrap)
+		wrap.querySelector('input').focus()
+	}
+
+	var pending = null
+	function syncProfileCard() {
+		var username = profileUsername()
+		var existing = document.getElementById('rk-profile-card')
+		if (!username) {
+			if (existing) existing.remove()
+			return
+		}
+		if (existing && existing.dataset.user === username && existing.isConnected) return
+		if (existing) existing.remove()
+		// The card goes between the profile header and the tabs.
+		var tabs = document.querySelector('.max-w-4xl [data-slot="tab-buttons"]')
+		var anchor = tabs && tabs.closest('.max-w-4xl > div')
+		if (!anchor || pending === username) return
+		pending = username
+		loadDetails(username).then(function (d) {
+			pending = null
+			if (!d || profileUsername() !== username || document.getElementById('rk-profile-card')) return
+			var tabsNow = document.querySelector('.max-w-4xl [data-slot="tab-buttons"]')
+			var at = tabsNow && tabsNow.closest('.max-w-4xl > div')
+			if (at) at.parentNode.insertBefore(renderCard(d, username), at)
+		})
+	}
+	var syncQueued = false
+	new MutationObserver(function () {
+		if (syncQueued) return
+		syncQueued = true
+		requestAnimationFrame(function () { syncQueued = false; syncProfileCard() })
+	}).observe(root, { childList: true, subtree: true })
+	window.addEventListener('popstate', syncProfileCard)
 })()
