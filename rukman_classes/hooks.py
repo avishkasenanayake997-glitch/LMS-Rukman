@@ -299,3 +299,19 @@ add_to_apps_screen = [
 		"has_permission": "rukman_classes.api.has_app_permission",
 	}
 ]
+
+# Student-side access rules (see access.py)
+override_whitelisted_methods = {
+	"lms.lms.api.get_sidebar_settings": "rukman_classes.access.get_sidebar_settings",
+	"lms.lms.utils.get_courses": "rukman_classes.access.get_courses",
+	"lms.lms.utils.get_course_count": "rukman_classes.access.get_course_count",
+	"lms.lms.utils.get_batches": "rukman_classes.access.get_batches",
+	"lms.lms.utils.get_batch_count": "rukman_classes.access.get_batch_count",
+	"lms.lms.api.get_certified_participants": "rukman_classes.access.get_certified_participants",
+	"lms.lms.api.get_certification_categories": "rukman_classes.access.get_certification_categories",
+	"lms.lms.api.get_job_opportunities": "rukman_classes.access.get_job_opportunities",
+	"lms.lms.api.get_job_opportunities_count": "rukman_classes.access.get_job_opportunities_count",
+	"lms.lms.api.get_chart_details": "rukman_classes.access.get_chart_details",
+	"lms.lms.utils.get_chart_data": "rukman_classes.access.get_chart_data",
+	"lms.lms.utils.get_course_completion_data": "rukman_classes.access.get_course_completion_data",
+}

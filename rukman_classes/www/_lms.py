@@ -5,6 +5,8 @@ import os
 from lms.www._lms import get_context as lms_get_context
 from lms.www._lms import no_cache  # noqa: F401
 
+from rukman_classes.access import is_student
+
 THEME = os.path.join(os.path.dirname(__file__), "..", "public", "css", "theme.css")
 
 
@@ -12,4 +14,6 @@ def get_context(*args):
 	context = lms_get_context()
 	# Changes whenever theme.css changes, so browsers fetch the new file.
 	context.rk_theme_version = int(os.path.getmtime(THEME))
+	# Students may not open these pages even by typing the URL (see access.py).
+	context.rk_is_student = is_student()
 	return context

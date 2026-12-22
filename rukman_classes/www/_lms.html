@@ -10,6 +10,63 @@
 		}
 	} catch (e) {}
 </script>
+{%- if rk_is_student %}
+<script>
+	/* Certifications, Jobs and Statistics are closed for students: send them to their courses. */
+	(function () {
+		var blocked = /^\/[^/]+\/(statistics|job-openings?|certified-participants)(\/|$)/
+		function guard() {
+			if (blocked.test(location.pathname)) {
+				location.replace('/' + location.pathname.split('/')[1] + '/courses')
+			}
+		}
+		['pushState', 'replaceState'].forEach(function (name) {
+			var original = history[name]
+			history[name] = function () {
+				var result = original.apply(this, arguments)
+				guard()
+				return result
+			}
+		})
+		window.addEventListener('popstate', guard)
+		guard()
+
+		/* Course and batch lists show only what the student is enrolled in
+		   (server side, access.py), so the Published/Upcoming/Enrolled tabs are
+		   meaningless: hide them and name the pages for what they show. */
+		document.documentElement.classList.add('rk-student')
+		var TITLES = {
+			'All Courses': 'My Courses',
+			'Upcoming Batches': 'My Batches',
+			'Enrolled Batches': 'My Batches',
+		}
+		function retitle(root) {
+			var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+			var node
+			while ((node = walker.nextNode())) {
+				var text = node.nodeValue.trim()
+				if (TITLES[text]) node.nodeValue = node.nodeValue.replace(text, TITLES[text])
+			}
+		}
+		new MutationObserver(function (records) {
+			records.forEach(function (r) {
+				if (r.type === 'characterData') retitle(r.target.parentNode || document.body)
+				r.addedNodes.forEach(function (n) {
+					if (n.nodeType === 1) retitle(n)
+					else if (n.nodeType === 3 && n.parentNode) retitle(n.parentNode)
+				})
+			})
+		}).observe(document.documentElement, { childList: true, subtree: true, characterData: true })
+	})()
+</script>
+<style>
+	/* The tab group on the Courses and Batches lists is the one with an "enrolled" tab. */
+	html.rk-student [role="radiogroup"]:has([data-slot="tab-button"][data-value="enrolled"]),
+	html.rk-student [data-slot="tab-buttons"]:has([data-slot="tab-button"][data-value="enrolled"]) {
+		display: none !important;
+	}
+</style>
+{%- endif %}
 {%- endset -%}
 {%- set head_end -%}
 <link rel="preconnect" href="https://fonts.googleapis.com">
