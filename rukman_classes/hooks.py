@@ -315,3 +315,9 @@ override_whitelisted_methods = {
 	"lms.lms.utils.get_chart_data": "rukman_classes.access.get_chart_data",
 	"lms.lms.utils.get_course_completion_data": "rukman_classes.access.get_course_completion_data",
 }
+
+# Certificates are not used: keep them off on every course and batch (access.py)
+doc_events = {
+	"LMS Course": {"validate": "rukman_classes.access.no_certification"},
+	"LMS Batch": {"validate": "rukman_classes.access.no_certification"},
+}
