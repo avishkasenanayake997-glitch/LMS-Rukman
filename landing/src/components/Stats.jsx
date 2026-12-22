@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { animate, useInView } from "framer-motion";
 import Reveal from "./Reveal.jsx";
 import { EXAMS, LECTURERS, RESULTS } from "../data.js";
+import { useLang } from "../i18n.jsx";
 function Count({ to, suffix = "" }) {
   const ref = useRef(null), inView = useInView(ref, { once: true });
   useEffect(() => {
@@ -12,11 +13,17 @@ function Count({ to, suffix = "" }) {
   return <b ref={ref} className="grad">0{suffix}</b>;
 }
 export default function Stats() {
-  const S = [[RESULTS.length, "+", "දිවයිනේ ප්‍රථමයින්"], [Math.max(...RESULTS.map((r) => r.iq)), "%", "ඉහළම IQ ලකුණ"], [EXAMS.length, "", "තරග විභාග වර්ග"], [Object.keys(LECTURERS).length, "", "කථිකාචාර්යවරු"]];
+  const { t } = useLang();
+  const S = [
+    [RESULTS.length, "+", t("දිවයිනේ ප්‍රථමයින්", "Island-first rankers")],
+    [Math.max(...RESULTS.map((r) => r.iq)), "%", t("ඉහළම IQ ලකුණ", "Top IQ score")],
+    [EXAMS.length, "", t("තරග විභාග වර්ග", "Exams covered")],
+    [Object.keys(LECTURERS).length, "", t("කථිකාචාර්යවරු", "Lecturers")],
+  ];
   return (
     <div className="stats">
       <div className="container row">
-        {S.map(([n, s, l], i) => <Reveal key={l} delay={i * .1} className="stat"><Count to={n} suffix={s} /><span>{l}</span></Reveal>)}
+        {S.map(([n, s, l], i) => <Reveal key={i} delay={i * .1} className="stat"><Count to={n} suffix={s} /><span>{l}</span></Reveal>)}
       </div>
     </div>
   );

@@ -2,14 +2,16 @@
 import frappe
 from frappe import _
 
+from rukman_classes.i18n import current_lang, t
 from rukman_classes.signup import is_reviewer
 
 no_cache = 1
 
+# Status -> (Sinhala, English) label.
 STATUSES = {
-	"Pending Approval": "අනුමැතිය බලාපොරොත්තුවෙන්",
-	"Approved": "අනුමත කළ",
-	"Rejected": "ප්‍රතික්ෂේප කළ",
+	"Pending Approval": ("අනුමැතිය බලාපොරොත්තුවෙන්", "Pending approval"),
+	"Approved": ("අනුමත කළ", "Approved"),
+	"Rejected": ("ප්‍රතික්ෂේප කළ", "Rejected"),
 }
 
 
@@ -25,9 +27,10 @@ def get_context(context):
 		status = "Pending Approval"
 
 	context.no_breadcrumbs = True
-	context.title = "ශිෂ්‍ය ලියාපදිංචි අනුමැතිය"
+	context.title = t("ශිෂ්‍ය ලියාපදිංචි අනුමැතිය", "Student sign-up approvals")
+	context.rk_lang = current_lang()
 	context.status = status
-	context.statuses = STATUSES
+	context.statuses = {s: t(*labels) for s, labels in STATUSES.items()}
 	context.counts = {
 		s: frappe.db.count("Student Profile", {"status": s}) for s in STATUSES
 	}

@@ -16,6 +16,8 @@ from frappe import _
 from frappe.rate_limiter import rate_limit
 from frappe.utils import now_datetime, validate_email_address
 
+from rukman_classes.i18n import DEFAULT_LANG, LANGS, current_lang, t
+
 STUDENT_ROLE = "LMS Student"
 REVIEWER_ROLES = ("Moderator", "System Manager")
 # Students without email get a placeholder address on a reserved domain that never
@@ -87,13 +89,13 @@ def sign_up(
 
 	full_name = " ".join((full_name or "").split())
 	if len(full_name) < 3:
-		errors["full_name"] = "සම්පූර්ණ නම ඇතුළත් කරන්න."
+		errors["full_name"] = t("සම්පූර්ණ නම ඇතුළත් කරන්න.", "Enter your full name.")
 
 	nic_clean = normalize_nic(nic)
 	if not nic_clean:
-		errors["nic"] = "වලංගු ජා.හැ.අංකයක් දෙන්න (උදා: 199012345678 හෝ 901234567V)."
+		errors["nic"] = t("වලංගු ජා.හැ.අංකයක් දෙන්න (උදා: 199012345678 හෝ 901234567V).", "Enter a valid NIC (e.g. 199012345678 or 901234567V).")
 	elif frappe.db.exists("Student Profile", {"nic": nic_clean}):
-		errors["nic"] = "මෙම ජා.හැ.අංකයෙන් දැනටමත් ලියාපදිංචි වී ඇත."
+		errors["nic"] = t("මෙම ජා.හැ.අංකයෙන් දැනටමත් ලියාපදිංචි වී ඇත.", "This NIC is already registered.")
 
 	username = (username or "").strip()
 	email = None
@@ -102,39 +104,39 @@ def sign_up(
 	else:
 		username = normalize_phone(username)
 	if not username:
-		errors["username"] = "පරිශීලක නාමය ලෙස ජංගම අංකයක් හෝ ඊමේල් ලිපිනයක් දෙන්න."
+		errors["username"] = t("පරිශීලක නාමය ලෙස ජංගම අංකයක් හෝ ඊමේල් ලිපිනයක් දෙන්න.", "Use a mobile number or an email address as the username.")
 	elif login_taken(username):
-		errors["username"] = "මෙම පරිශීලක නාමය දැනටමත් භාවිතයේ ඇත."
+		errors["username"] = t("මෙම පරිශීලක නාමය දැනටමත් භාවිතයේ ඇත.", "This username is already taken.")
 
 	mobile = normalize_phone(mobile_no)
 	if not mobile:
-		errors["mobile_no"] = "වලංගු දුරකථන අංකයක් දෙන්න (උදා: 0771234567)."
+		errors["mobile_no"] = t("වලංගු දුරකථන අංකයක් දෙන්න (උදා: 0771234567).", "Enter a valid phone number (e.g. 0771234567).")
 	elif mobile != username and login_taken(mobile):
-		errors["mobile_no"] = "මෙම දුරකථන අංකයෙන් දැනටමත් ලියාපදිංචි වී ඇත."
+		errors["mobile_no"] = t("මෙම දුරකථන අංකයෙන් දැනටමත් ලියාපදිංචි වී ඇත.", "This phone number is already registered.")
 
 	whatsapp = None
 	if (whatsapp_no or "").strip():
 		whatsapp = normalize_phone(whatsapp_no)
 		if not whatsapp:
-			errors["whatsapp_no"] = "වලංගු WhatsApp අංකයක් දෙන්න."
+			errors["whatsapp_no"] = t("වලංගු WhatsApp අංකයක් දෙන්න.", "Enter a valid WhatsApp number.")
 
 	address = (address or "").strip()
 	if len(address) < 5:
-		errors["address"] = "ලිපිනය ඇතුළත් කරන්න."
+		errors["address"] = t("ලිපිනය ඇතුළත් කරන්න.", "Enter your address.")
 
 	if len(password or "") < MIN_PASSWORD_LENGTH:
-		errors["password"] = f"මුරපදයට අවම වශයෙන් අකුරු {MIN_PASSWORD_LENGTH}ක් තිබිය යුතුය."
+		errors["password"] = t(f"මුරපදයට අවම වශයෙන් අකුරු {MIN_PASSWORD_LENGTH}ක් තිබිය යුතුය.", f"The password must have at least {MIN_PASSWORD_LENGTH} characters.")
 	elif password != confirm_password:
-		errors["confirm_password"] = "මුරපද දෙක සමාන නොවේ."
+		errors["confirm_password"] = t("මුරපද දෙක සමාන නොවේ.", "The passwords do not match.")
 
 	photo = frappe.request.files.get("photo") if frappe.request and frappe.request.files else None
 	photo_content = None
 	if photo and photo.filename:
 		photo_content = photo.stream.read()
 		if photo.mimetype not in PHOTO_TYPES:
-			errors["photo"] = "JPG, PNG හෝ WEBP ඡායාරූපයක් තෝරන්න."
+			errors["photo"] = t("JPG, PNG හෝ WEBP ඡායාරූපයක් තෝරන්න.", "Choose a JPG, PNG or WEBP photo.")
 		elif len(photo_content) > MAX_PHOTO_BYTES:
-			errors["photo"] = "ඡායාරූපය 2MB ට වඩා කුඩා විය යුතුය."
+			errors["photo"] = t("ඡායාරූපය 2MB ට වඩා කුඩා විය යුතුය.", "The photo must be smaller than 2MB.")
 
 	if errors:
 		return {"ok": False, "errors": errors}
@@ -149,6 +151,7 @@ def sign_up(
 			"enabled": 0,
 			"user_type": "Website User",
 			"send_welcome_email": 0,
+			"language": current_lang(),
 			"new_password": password,
 			"roles": [{"role": STUDENT_ROLE}],
 		}
@@ -208,6 +211,13 @@ def notify_reviewers(profile):
 		u for u in reviewers if u != "Administrator" and frappe.db.get_value("User", u, "enabled")
 	]
 	for reviewer in reviewers:
+		# In the reviewer's language, not the student's.
+		lang = frappe.db.get_value("User", reviewer, "language")
+		subject = (
+			f"New sign-up to approve: {profile.full_name} ({profile.mobile_no})"
+			if (lang if lang in LANGS else DEFAULT_LANG) == "en"
+			else f"නව ලියාපදිංචිය අනුමැතිය සඳහා: {profile.full_name} ({profile.mobile_no})"
+		)
 		frappe.get_doc(
 			{
 				"doctype": "Notification Log",
@@ -215,7 +225,7 @@ def notify_reviewers(profile):
 				"type": "Alert",
 				"document_type": "Student Profile",
 				"document_name": profile.name,
-				"subject": f"නව ලියාපදිංචිය අනුමැතිය සඳහා: {profile.full_name} ({profile.mobile_no})",
+				"subject": subject,
 				"link": "/student-approvals",
 			}
 		).insert(ignore_permissions=True)

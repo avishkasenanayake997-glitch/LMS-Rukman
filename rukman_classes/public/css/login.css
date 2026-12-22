@@ -32,7 +32,12 @@ body{font-family:"Poppins","Noto Sans Sinhala",system-ui,sans-serif!important;co
 .rk-wa small{display:block;font-weight:600;font-size:12px}
 /* form side */
 .rk-form{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 6% 50px;background:radial-gradient(600px circle at 80% 10%,rgba(255,122,0,.12),transparent 60%),var(--rk-bg)}
-.rk-back{position:absolute;top:24px;right:6%;color:var(--rk-mut)!important;font-size:14px;text-decoration:none!important}
+.rk-topbar{position:absolute;top:24px;right:6%;display:flex;align-items:center;gap:16px}
+.rk-back{color:var(--rk-mut)!important;font-size:14px;text-decoration:none!important}
+.rk-lang-switch{display:inline-flex;padding:3px;border-radius:99px;border:1px solid var(--rk-line);background:rgba(255,255,255,.04)}
+.rk-lang-switch a{padding:4px 12px;border-radius:99px;font-size:13px;font-weight:600;color:var(--rk-mut)!important;text-decoration:none!important}
+.rk-lang-switch a:hover{color:var(--rk-yellow)!important}
+.rk-lang-switch a.active{background:var(--rk-yellow);color:#3a0611!important}
 .rk-back:hover{color:var(--rk-yellow)!important}
 .rk-form>div{width:100%;max-width:420px}
 .rk-form section{width:100%}
@@ -69,7 +74,7 @@ body{font-family:"Poppins","Noto Sans Sinhala",system-ui,sans-serif!important;co
   .rk-copy p,.rk-pills,.rk-badge{display:none}
   .rk-wa{padding:10px 16px;font-size:14px}
   .rk-form{padding:56px 5% 40px;justify-content:flex-start}
-  .rk-back{top:18px}
+  .rk-topbar{top:18px}
   .rk-form .page-card{padding:26px 20px!important}
 }
 @media(prefers-reduced-motion:reduce){.rk-login *{animation:none!important;transition:none!important}}

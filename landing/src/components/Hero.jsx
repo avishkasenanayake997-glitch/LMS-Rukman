@@ -4,6 +4,7 @@ import { waLink } from "../config.js";
 import { RUKMAN } from "../data.js";
 import Icon from "./Icon.jsx";
 import Magnetic from "./Magnetic.jsx";
+import { useLang } from "../i18n.jsx";
 
 const container = { hidden: {}, show: { transition: { staggerChildren: .1, delayChildren: .25 } } };
 const word = { hidden: { y: "120%" }, show: { y: 0, transition: { duration: .9, ease: [.22, 1, .36, 1] } } };
@@ -21,6 +22,8 @@ function Line({ text, grad }) {
 }
 
 export default function Hero() {
+  const { lang, t, tx } = useLang();
+  const name = tx(RUKMAN.name), title = tx(RUKMAN.title);
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const yBg = useTransform(scrollYProgress, [0, 1], [0, 160]);
@@ -42,20 +45,24 @@ export default function Hero() {
 
       <div className="container">
         <div>
-          <motion.span className="badge" {...fade(.1)}><i />රජයේ තරග විභාග · Zoom සජීවී පන්ති</motion.span>
-          <h1><Line text="රජයේ රැකියාවට" /><Line text="ඔබේ ජයග්‍රහණය" grad /></h1>
+          <motion.span className="badge" {...fade(.1)}><i />{t("රජයේ තරග විභාග · Zoom සජීවී පන්ති", "Government competitive exams · Live Zoom classes")}</motion.span>
+          <h1 key={lang}><Line text={t("රජයේ රැකියාවට", "Your success in")} /><Line text={t("ඔබේ ජයග්‍රහණය", "government service")} grad /></h1>
           <motion.p className="sub" {...fade(.8)}>
-            {RUKMAN.title} {RUKMAN.name} මහතා මෙහෙයවන SLAS, පොදු තරග විභාගය, දේශීය ආදායම් සේවය, උපාධිධාරී ගුරු ඇතුළු
-            රජයේ තරග විභාග සඳහා සජීවී Zoom පන්ති. <b style={{ color: "#fff" }}>දිවයිනේ ප්‍රථමයින් බිහි කළ බුද්ධි පරීක්ෂණ පන්තිය.</b>
+            {t(
+              <>{title} {name} මහතා මෙහෙයවන SLAS, පොදු තරග විභාගය, දේශීය ආදායම් සේවය, උපාධිධාරී ගුරු ඇතුළු
+              රජයේ තරග විභාග සඳහා සජීවී Zoom පන්ති. <b style={{ color: "#fff" }}>දිවයිනේ ප්‍රථමයින් බිහි කළ බුද්ධි පරීක්ෂණ පන්තිය.</b></>,
+              <>Live Zoom classes led by {title} {name} for SLAS, the Combined Services Exam, Inland Revenue Service,
+              Graduate Teachers and other government competitive exams. <b style={{ color: "#fff" }}>The IQ class that produced island-first rankers.</b></>
+            )}
           </motion.p>
           <motion.div className="cta-row" {...fade(1)}>
-            <Magnetic><a href={waLink()} target="_blank" rel="noopener" className="btn btn-wa"><Icon name="wa" size={20} />WhatsApp හරහා ලියාපදිංචි වන්න</a></Magnetic>
-            <a href="#batches" className="btn btn-line"><Icon name="cal" size={18} />පන්ති බලන්න</a>
+            <Magnetic><a href={waLink(undefined, undefined, lang)} target="_blank" rel="noopener" className="btn btn-wa"><Icon name="wa" size={20} />{t("WhatsApp හරහා ලියාපදිංචි වන්න", "Register on WhatsApp")}</a></Magnetic>
+            <a href="#batches" className="btn btn-line"><Icon name="cal" size={18} />{t("පන්ති බලන්න", "View classes")}</a>
           </motion.div>
           <motion.div className="proof" {...fade(1.2)}>
-            <span className="pill"><Icon name="star" size={15} style={{ color: "#ffd60a" }} />දිවයිනේ ප්‍රථමයින් <b>4+</b></span>
-            <span className="pill">ඉහළම IQ ලකුණ <b>96%</b></span>
-            <span className="pill"><Icon name="check" size={15} style={{ color: "#25d366" }} />ආරම්භක සම්මන්ත්‍රණය <b>නොමිලේ</b></span>
+            <span className="pill"><Icon name="star" size={15} style={{ color: "#ffd60a" }} />{t("දිවයිනේ ප්‍රථමයින්", "Island-first rankers")} <b>4+</b></span>
+            <span className="pill">{t("ඉහළම IQ ලකුණ", "Top IQ score")} <b>96%</b></span>
+            <span className="pill"><Icon name="check" size={15} style={{ color: "#25d366" }} />{t(<>ආරම්භක සම්මන්ත්‍රණය <b>නොමිලේ</b></>, <>Introductory seminar <b>free</b></>)}</span>
           </motion.div>
         </div>
 
@@ -63,16 +70,16 @@ export default function Hero() {
           {[0, 1].map((i) => (
             <motion.div key={i} className="ring" style={{ inset: `${i * 9}%` }} animate={{ rotate: i ? -360 : 360 }} transition={{ duration: 60 + i * 20, repeat: Infinity, ease: "linear" }} />
           ))}
-          <div className="portrait"><img src={RUKMAN.photo} alt={`${RUKMAN.title} ${RUKMAN.name}`} width="395" height="545" fetchpriority="high" /></div>
+          <div className="portrait"><img src={RUKMAN.photo} alt={`${title} ${name}`} width="395" height="545" fetchpriority="high" /></div>
           <motion.div className="namecard" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.3 }}>
-            <small>{RUKMAN.title} · {RUKMAN.role}</small><strong>{RUKMAN.name}</strong>
+            <small>{t(`${title} · ${RUKMAN.role}`, RUKMAN.role)}</small><strong>{name}</strong>
           </motion.div>
 
           <motion.div className="chip" style={{ left: "2%", top: "30%", x: ax, y: ay }}><motion.div {...float(0)}>IQ<br />96%</motion.div></motion.div>
           <motion.div className="chip" style={{ right: "4%", top: "44%", x: bx, y: by }}><motion.div {...float(.8, 6)}><Icon name="video" size={30} /><div style={{ fontSize: 10 }}>ZOOM</div></motion.div></motion.div>
-          <motion.div className="burst" style={{ right: "0", top: "4%" }} animate={{ rotate: [0, 8, 0], scale: [1, 1.06, 1] }} transition={{ duration: 3, repeat: Infinity }}>ආරම්භක<br />සම්මන්ත්‍රණය<br />නොමිලේ</motion.div>
+          <motion.div className="burst" style={{ right: "0", top: "4%" }} animate={{ rotate: [0, 8, 0], scale: [1, 1.06, 1] }} transition={{ duration: 3, repeat: Infinity }}>{t(<>ආරම්භක<br />සම්මන්ත්‍රණය<br />නොමිලේ</>, <>Free<br />intro<br />seminar</>)}</motion.div>
           <motion.div className="glass" style={{ left: "0", bottom: "22%", x: bx, y: by }} {...float(.4, 6)}>
-            <span>2017/2018</span><strong>🏆 දිවයිනේ ප්‍රථමයා</strong>
+            <span>2017/2018</span><strong>🏆 {t("දිවයිනේ ප්‍රථමයා", "Island First")}</strong>
           </motion.div>
         </motion.div>
       </div>
