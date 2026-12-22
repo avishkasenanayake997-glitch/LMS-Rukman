@@ -112,7 +112,7 @@
 		})
 	}).observe(root, { childList: true, subtree: true, characterData: true })
 	/* ---- Student details card on the profile page (/lms/user/<username>).
-	   Data: rukman_classes.profile.get_student_details (only the student and admins get any). */
+	   Data: rukman_classes.profile.get_member_details (see profile.py for who sees what). */
 
 	var ICON = {
 		id: '<path d="M16 10h2M16 14h2M6.17 15a3 3 0 0 1 5.66 0"/><circle cx="9" cy="11" r="2"/><rect x="2" y="5" width="20" height="14" rx="2"/>',
@@ -125,6 +125,9 @@
 		cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
 		book: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
 		edit: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+		users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>',
+		badge: '<path d="M12 15a7 7 0 1 0 0-14 7 7 0 0 0 0 14z"/><path d="M8.21 13.89 7 23l5-3 5 3-1.21-9.12"/>',
+		check: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>',
 		lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
 	}
 	function icon(name) {
@@ -157,7 +160,7 @@
 	function loadDetails(username, fresh) {
 		if (!fresh && profileCache[username]) return profileCache[username]
 		profileCache[username] = fetch(
-			'/api/method/rukman_classes.profile.get_student_details?username=' + encodeURIComponent(username),
+			'/api/method/rukman_classes.profile.get_member_details?username=' + encodeURIComponent(username),
 			{ headers: { Accept: 'application/json' } }
 		)
 			.then(function (r) { return r.ok ? r.json() : {} })
@@ -172,6 +175,61 @@
 	}
 
 	function renderCard(d, username) {
+		return d.kind === 'staff' ? renderStaffCard(d, username) : renderStudentCard(d, username)
+	}
+
+	function batchChips(list, empty) {
+		if (!list.length) return '<span class="rk-muted">' + empty + '</span>'
+		return list.map(function (b) {
+			var code = (b.title.match(/\(([A-Z]+)\)\s*$/) || [])[1]
+			return '<a class="rk-chip" href="/' + location.pathname.split('/')[1] + '/batches/' + encodeURIComponent(b.name) + '">' +
+				(code ? '<b>' + esc(code) + '</b>' : '') + esc(b.title.replace(/\s*\([A-Z]+\)\s*$/, '')) + '</a>'
+		}).join('')
+	}
+
+	function renderStaffCard(d, username) {
+		var dash = '<span class="rk-muted">—</span>'
+		var wa = d.whatsapp_no
+			? '<a href="' + waLink(d.whatsapp_no) + '" target="_blank" rel="noopener">' + esc(d.whatsapp_no) + '</a>'
+			: dash
+		var stats =
+			'<div><b>' + d.batches.length + '</b><span>පන්ති</span></div>' +
+			'<div><b>' + d.course_count + '</b><span>පාඨමාලා</span></div>' +
+			'<div><b>' + d.student_count + '</b><span>සිසුන්</span></div>'
+		if (d.pending_approvals != null) {
+			stats += '<div><b>' + d.pending_approvals + '</b><span><a href="/student-approvals">අනුමැතිය බලාපොරොත්තුවෙන්</a></span></div>'
+		}
+		var items =
+			item('badge', 'තනතුර', d.designation ? esc(d.designation) : dash) +
+			item('wa', 'WhatsApp', wa) +
+			item('mail', 'ඊමේල්', d.email ? '<a href="mailto:' + esc(d.email) + '">' + esc(d.email) + '</a>' : dash)
+		if (d.private) {
+			items +=
+				item('phone', 'ජංගම අංකය', d.mobile_no ? '<a href="tel:' + esc(d.mobile_no) + '">' + esc(d.mobile_no) + '</a>' : dash) +
+				item('id', 'ජා.හැ. අංකය', d.nic ? esc(d.nic) : dash) +
+				item('at', 'පරිශීලක නාමය', esc(d.username)) +
+				item('pin', 'ලිපිනය', d.address ? esc(d.address) : dash, true)
+		}
+		var card = document.createElement('section')
+		card.id = 'rk-profile-card'
+		card.className = 'rk-staff'
+		card.dataset.user = username
+		card.innerHTML =
+			'<header class="rk-phead">' +
+				'<div><h2>' + (d.role === 'පරිපාලක' ? 'පරිපාලක තොරතුරු' : 'කථිකාචාර්ය තොරතුරු') + '</h2><p><span class="rk-pid">' + esc(d.id) + '</span>' +
+				'<span class="rk-pstatus rk-role">' + esc(d.role) + '</span></p></div>' +
+				(d.is_self ? '<button type="button" class="rk-pedit">' + icon('edit') + '<span>විස්තර වෙනස් කරන්න</span></button>' : '') +
+			'</header>' +
+			'<div class="rk-pstats rk-cols-' + (d.pending_approvals != null ? 4 : 3) + '">' + stats + '</div>' +
+			'<dl class="rk-pgrid">' + items + '</dl>' +
+			'<div class="rk-pbatches"><h3>' + icon('users') + 'උගන්වන පන්ති</h3><div>' + batchChips(d.batches, 'තවම පන්ති පවරා නැත.') + '</div></div>' +
+			(d.is_self ? '<p class="rk-pnote">' + icon('lock') + 'ජා.හැ. අංකය, ජංගම අංකය සහ ලිපිනය පෙනෙන්නේ ඔබට සහ පරිපාලකයින්ට පමණි.</p>' : '')
+		var edit = card.querySelector('.rk-pedit')
+		if (edit) edit.addEventListener('click', function () { openEditor(d, username) })
+		return card
+	}
+
+	function renderStudentCard(d, username) {
 		var st = STATUS[d.status] || [d.status, 'wait']
 		var phone = '<a href="tel:' + esc(d.mobile_no) + '">' + esc(d.mobile_no) + '</a>'
 		var wa = d.whatsapp_no
@@ -222,9 +280,10 @@
 		wrap.innerHTML =
 			'<form class="rk-modal-box" novalidate>' +
 				'<h3>සම්බන්ධතා විස්තර</h3>' +
+				(d.kind === 'staff' ? '<label>තනතුර<input name="designation" type="text" value="' + esc(d.designation || '') + '" maxlength="140"><small></small></label>' : '') +
 				'<label>ජංගම අංකය *<input name="mobile_no" type="tel" value="' + esc(d.mobile_no) + '" maxlength="15"><small></small></label>' +
 				'<label>WhatsApp අංකය<input name="whatsapp_no" type="tel" value="' + esc(d.whatsapp_no || '') + '" maxlength="15"><small></small></label>' +
-				'<label>ලිපිනය *<textarea name="address" rows="3" maxlength="300">' + esc(d.address) + '</textarea><small></small></label>' +
+				'<label>ලිපිනය' + (d.kind === 'staff' ? '' : ' *') + '<textarea name="address" rows="3" maxlength="300">' + esc(d.address) + '</textarea><small></small></label>' +
 				'<div class="rk-modal-actions"><button type="button" class="rk-btn-ghost">අවලංගු කරන්න</button>' +
 				'<button type="submit" class="rk-btn-solid">සුරකින්න</button></div>' +
 			'</form>'

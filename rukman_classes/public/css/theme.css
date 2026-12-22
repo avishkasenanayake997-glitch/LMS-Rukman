@@ -194,3 +194,10 @@ html, body, button, input, select, textarea {
 		radial-gradient(360px circle at 10% 110%, rgba(23, 70, 162, 0.55), transparent 60%),
 		linear-gradient(120deg, #800020, #570019 70%, #3a0611);
 }
+
+/* Staff (admin / lecturer) variant of the profile card */
+.rk-pstats.rk-cols-4 { grid-template-columns: repeat(4, 1fr); }
+.rk-pstatus.rk-role { background: #ffd700; color: #3a0611; }
+#rk-profile-card.rk-staff .rk-phead { background: linear-gradient(120deg, #1746a2, #800020 65%, #570019); }
+.rk-pstats span a { color: inherit !important; text-decoration: underline dotted; }
+@media (max-width: 640px) { .rk-pstats.rk-cols-4 { grid-template-columns: repeat(2, 1fr); } .rk-pstats.rk-cols-4 div:nth-child(3) { border-left: 0; } }
