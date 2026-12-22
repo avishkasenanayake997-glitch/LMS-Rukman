@@ -53,3 +53,8 @@ jspm_packages/
 
 # Aider AI Chat
 .aider*
+
+# Build output / logs
+landing/dist/
+rukman_classes/public/dashboard/
+*.log

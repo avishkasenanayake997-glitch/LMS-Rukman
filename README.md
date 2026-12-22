@@ -1,33 +1,45 @@
-### Rukman Classes
+# LMS-Rukman — Rukman Classes
 
-Landing and login pages for Rukman Palihapitiya exam classes
+Custom Frappe app for නීතිඥ රුක්මන් පලිහපිටිය's government competitive exam classes
+(SLAS, CE, IRD, LLB, GS, PG, GT), built on top of Frappe LMS without modifying core apps.
 
-### Installation
+## Contents
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+| Path | What |
+|---|---|
+| `rukman_classes/www/login.*` | Branded Sinhala login page (overrides Frappe's `/login`) |
+| `rukman_classes/www/_lms.*` + `public/css/theme.css` | Brand theme injected into the LMS UI |
+| `rukman_classes/api.py`, `www/dashboard.*`, `frontend/` | Role-based `/dashboard` (Vue) — **work in progress** |
+| `rukman_classes/demo.py` | Idempotent demo data (courses, batches, students) |
+| `landing/` | Public landing page (React + Vite + framer-motion) |
+
+## Install
 
 ```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch version-16
-bench install-app rukman_classes
+bench get-app https://github.com/avishkasenanayake997-glitch/LMS-Rukman.git
+bench --site <lms-site> install-app rukman_classes
+# optional demo data
+bench --site <lms-site> execute rukman_classes.demo.setup
+# landing page URL used by the login page
+bench --site <lms-site> set-config landing_url http://localhost:5173
 ```
 
-### Contributing
+Requires Frappe v16 and LMS v16.
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+## Landing page
 
 ```bash
-cd apps/rukman_classes
-pre-commit install
+cd landing
+npm install
+npm run dev        # http://localhost:5173
+# VITE_LMS_URL=https://lms.example.com npm run build
 ```
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+## Notes
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
+- Demo users use a shared demo password — never load demo data on a production site.
+- Creating LMS live classes requires a Google Calendar connection.
 
-### License
+#### License
 
 mit

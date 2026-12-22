@@ -1,0 +1,70 @@
+{% extends "frappe/www/login.html" %}
+
+{% block title %}ඇතුළු වන්න | නීතිඥ රුක්මන් පලිහපිටිය{% endblock %}
+
+{% block head_include %}
+{{ super() }}
+<meta name="theme-color" content="#7a0c1e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/rukman_classes/css/login.css">
+{% endblock %}
+
+{% block page_content %}
+<div class="rk-login">
+	<aside class="rk-brand">
+		<span class="rk-blob rk-b1"></span><span class="rk-blob rk-b2"></span>
+		<div class="rk-brand-inner">
+			<a href="{{ landing_url }}" class="rk-logo"><b>RP</b><span>රුක්මන් පලිහපිටිය<small>Attorney-at-Law · Exam Classes</small></span></a>
+			<div class="rk-hero">
+				<div class="rk-photo"><img src="/assets/rukman_classes/img/rukman-hero.webp" alt="නීතිඥ රුක්මන් පලිහපිටිය" width="395" height="545"></div>
+				<div class="rk-copy">
+					<span class="rk-badge"><i></i>රජයේ තරග විභාග · Zoom සජීවී පන්ති</span>
+					<h1>ඔබේ පන්තියට <span class="rk-grad">ඇතුළු වන්න</span></h1>
+					<p>සජීවී පන්ති, පාඩම් නැවත බැලීම, ප්‍රශ්න පත්‍ර සහ ඔබේ ප්‍රගතිය එකම තැනකින්.</p>
+					<div class="rk-pills">
+						<span>✓ ආරම්භක සම්මන්ත්‍රණය <b>නොමිලේ</b></span>
+						<span>🏆 ඉහළම IQ <b>96%</b></span>
+					</div>
+				</div>
+			</div>
+			<a class="rk-wa" href="https://wa.me/94716222154?text={{ 'ආයුබෝවන්, පන්ති ගැන විස්තර දැනගන්න කැමතියි.'|urlencode }}" target="_blank" rel="noopener">
+				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A9 9 0 1 1 12 21a9 9 0 0 1-4.3-1.1zM8.5 8.5c0 3.5 3.5 7 7 7l1.5-1.8-2.2-1-1 1c-1.3-.5-2.5-1.7-3-3l1-1-1-2.2z"/></svg>
+				<span>තවම ලියාපදිංචි නැද්ද?<small>WhatsApp {{ main_whatsapp }}</small></span>
+			</a>
+		</div>
+	</aside>
+	<main class="rk-form">
+		<a href="{{ landing_url }}" class="rk-back">← මුල් පිටුවට</a>
+		{{ super() }}
+	</main>
+</div>
+{% endblock %}
+
+{% block script %}
+{{ super() }}
+<script>
+// Sinhala labels for Frappe's login form. Only text changes; Frappe's login code is untouched.
+(function () {
+	const set = (sel, txt, html) => document.querySelectorAll(sel).forEach((el) => html ? (el.innerHTML = txt) : (el.textContent = txt));
+	const head = (sec, h, p) => { set(`.${sec} .page-card-head h4`, h); set(`.${sec} .page-card-subtitle`, p); };
+	head("for-login", "ඇතුළු වන්න", "ආයුබෝවන්! ඔබේ ගිණුමට ඇතුළු වන්න.");
+	head("for-email-login", "ඇතුළු වන්න", "ආයුබෝවන්! ඔබේ ගිණුමට ඇතුළු වන්න.");
+	head("for-login-with-email-link", "ඊමේල් සබැඳියෙන් ඇතුළු වන්න", "ඔබේ ඊමේල් ලිපිනයට ඇතුළු වීමේ සබැඳියක් එවන්නම්.");
+	head("for-forgot", "මුරපදය අමතකද?", "ඔබේ ඊමේල් ලිපිනය දෙන්න. මුරපදය වෙනස් කරන සබැඳියක් එවන්නම්.");
+	head("for-signup", "ලියාපදිංචි වන්න", "ඔබේ ගිණුම සාදන්න.");
+	set('label[for="login_email"]', "ඊමේල් / පරිශීලක නාමය");
+	set('label[for="login_password"]', "මුරපදය");
+	set('label[for="forgot_email"], label[for="login_with_email_link_email"]', "ඊමේල්");
+	set('a[href="#forgot"]', "මුරපදය අමතකද?");
+	set('.form-login button[type="submit"]', "ඇතුළු වන්න");
+	set(".btn-login-with-email-link", "ඊමේල් සබැඳියෙන් ඇතුළු වන්න");
+	set('.btn-login-option[href="#login"]', "මුරපදයෙන් ඇතුළු වන්න");
+	set(".btn-forgot", "සබැඳිය යවන්න");
+	set('.sign-up-message a[href="#login"]', "← ආපසු ඇතුළු වීමට");
+	set(".for-login .sign-up-message, .for-email-login .sign-up-message, .for-login-with-email-link .sign-up-message",
+		'ගිණුමක් නැද්ද? <a href="#signup">ලියාපදිංචි වන්න</a>', true);
+})();
+</script>
+{% endblock %}

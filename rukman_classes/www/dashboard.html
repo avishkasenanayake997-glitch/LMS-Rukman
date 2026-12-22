@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="theme-color" content="#800020">
+	<title>Dashboard | නීතිඥ රුක්මන් පලිහපිටිය</title>
+	<link rel="icon" href="/assets/rukman_classes/img/rukman-hero.webp">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+	{% for href in css %}<link rel="stylesheet" href="{{ href }}">{% endfor %}
+	<script>
+		window.csrf_token = {{ csrf_token | tojson }};
+		window.rk_lms_path = {{ lms_path | tojson }};
+	</script>
+</head>
+<body>
+	<div id="app"></div>
+	<script type="module" src="{{ js }}"></script>
+</body>
+</html>

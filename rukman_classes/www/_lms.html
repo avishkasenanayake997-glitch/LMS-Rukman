@@ -1,0 +1,22 @@
+{#- Render the LMS page exactly as the lms app does, then add our theme to <head>.
+    Nothing is copied from lms, so LMS updates keep working. -#}
+{%- set head_start -%}
+<head>
+<script>
+	/* Brand default is light. Only applies when the user has never picked a theme. */
+	try {
+		if (!localStorage.getItem('themePreference') && !localStorage.getItem('theme')) {
+			localStorage.setItem('themePreference', 'light')
+		}
+	} catch (e) {}
+</script>
+{%- endset -%}
+{%- set head_end -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Noto+Sans+Sinhala:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/rukman_classes/css/theme.css?v={{ rk_theme_version }}">
+</head>
+{%- endset -%}
+{%- set page -%}{% include "lms/www/_lms.html" %}{%- endset -%}
+{{ page.replace("<head>", head_start, 1).replace("</head>", head_end, 1) }}

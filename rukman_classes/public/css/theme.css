@@ -1,0 +1,99 @@
+/* Rukman Classes brand theme for the Frappe Learning (/lms) app.
+   Only design tokens and a few targeted rules are changed; LMS layout and logic stay as they are. */
+
+/* ---------- Fonts (both themes) ---------- */
+html, body, button, input, select, textarea {
+	font-family: "DM Sans", "Noto Sans Sinhala", InterVar, system-ui, sans-serif !important;
+}
+:lang(si), body { font-feature-settings: normal; }
+
+/* ---------- Light theme: brand tokens ---------- */
+:root:not([data-theme="dark"]) {
+	--rk-maroon: #800020;
+	--rk-burgundy: #570019;
+	--rk-blue: #1746a2;
+	--rk-yellow: #ffd700;
+	--rk-orange: #f28c28;
+
+	/* page and panels */
+	--surface-base: #ffffff;
+	--surface-gray-1: #f8f7f5;
+	--surface-gray-2: #f2efec;
+	--surface-gray-3: #ebe6e2;
+	--surface-gray-4: #e0d9d4;
+	--surface-sidebar: #ffffff;
+	--surface-menu-bar: #ffffff;
+
+	/* primary (solid gray) buttons become maroon */
+	--surface-gray-10: #800020;
+	--surface-gray-9: #6b001b;
+	--surface-gray-8: #570019;
+
+	/* text */
+	--ink-gray-9: #29252a;
+	--ink-gray-8: #3a3439;
+	--ink-gray-7: #4f484e;
+	--ink-gray-6: #66606a;
+	--ink-gray-5: #77727a;
+
+	/* blue accents become royal blue */
+	--ink-blue-link: #1746a2;
+	--ink-blue-5: #1746a2;
+	--surface-blue-6: #1746a2;
+	--surface-blue-7: #123a87;
+	--surface-blue-2: #e8eefb;
+
+	/* borders: warmer */
+	--outline-gray-1: #efebe7;
+	--outline-gray-2: #e4ded9;
+	--outline-gray-3: #d6cec8;
+}
+
+/* white page background behind cards */
+:root:not([data-theme="dark"]) body { background: #f8f7f5; }
+
+/* ---------- Light theme: targeted touches ---------- */
+:root:not([data-theme="dark"]) {
+	/* sidebar: white with a thin warm border; active item in brand maroon */
+	& aside, & .bg-surface-sidebar { border-right-color: #ebe6e2 !important; }
+	& aside a.bg-surface-selected,
+	& aside .bg-surface-selected,
+	& aside a.router-link-active.bg-surface-elevation-2,
+	& aside a[aria-current="page"] {
+		background: #fbeef1 !important;
+		color: #800020 !important;
+		box-shadow: inset 3px 0 0 #800020;
+	}
+	& aside a[aria-current="page"] svg { color: #800020 !important; }
+
+	/* cards: soft shadow, rounder corners */
+	& .rounded-md.border, & .rounded-lg.border, & .rounded-xl.border {
+		border-radius: 14px;
+	}
+	& a.rounded-md.border:hover, & a.rounded-lg.border:hover {
+		box-shadow: 0 10px 28px rgba(87, 0, 25, .09);
+		border-color: #e0cfd3 !important;
+		transition: box-shadow .2s, border-color .2s;
+	}
+
+	/* progress bars and toggles in brand colors */
+	& [role="progressbar"] > div { background-color: #800020; }
+
+	/* links */
+	& .prose a, & a.text-ink-blue-link { color: #1746a2; }
+
+	/* focus ring */
+	& :focus-visible { outline-color: #800020 !important; }
+}
+
+/* ---------- Dark theme: keep LMS dark colors, brand the primary actions ---------- */
+[data-theme="dark"] {
+	--surface-gray-10: #ffd700;
+	--surface-gray-9: #f2c500;
+	--ink-blue-link: #8fb0ff;
+}
+[data-theme="dark"] .bg-surface-gray-10 { color: #29252a !important; }
+
+@media (prefers-reduced-motion: reduce) {
+	* { transition: none !important; animation: none !important; }
+}

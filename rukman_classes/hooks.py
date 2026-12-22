@@ -279,3 +279,23 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# ---------------------------------------------------------------------------
+# Rukman Classes
+# ---------------------------------------------------------------------------
+
+# The logged-in dashboard is a Vue app at /dashboard (see www/dashboard.py and ../frontend).
+website_route_rules = [
+	{"from_route": "/dashboard/<path:app_path>", "to_route": "dashboard"},
+]
+
+# Lets System Settings > Default App point at the dashboard, so users land there after login.
+add_to_apps_screen = [
+	{
+		"name": "rukman_classes",
+		"logo": "/assets/rukman_classes/img/rukman-hero.webp",
+		"title": "Rukman Classes",
+		"route": "/dashboard",
+		"has_permission": "rukman_classes.api.has_app_permission",
+	}
+]

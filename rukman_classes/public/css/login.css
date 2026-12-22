@@ -1,0 +1,75 @@
+/* Rukman Classes – login page skin. Colors match the landing page. */
+:root{--rk-bg:#14040a;--rk-maroon:#7a0c1e;--rk-red:#d7192f;--rk-yellow:#ffd60a;--rk-orange:#ff7a00;--rk-blue:#1d3fbb;--rk-wa:#25d366;--rk-txt:#fff8ec;--rk-mut:#d9bfb0;--rk-line:rgba(255,214,10,.18)}
+html,body{background:var(--rk-bg)!important}
+body{font-family:"Poppins","Noto Sans Sinhala",system-ui,sans-serif!important;color:var(--rk-txt)}
+.navbar,.web-footer,footer.web-footer,.page-breadcrumbs,.page-header-wrapper{display:none!important}
+.page-content-wrapper,.page_content,main.container,.container.my-4,.page-container{max-width:none!important;width:100%!important;margin:0!important;padding:0!important}
+.rk-login{position:relative;display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh;z-index:1}
+/* brand side */
+.rk-brand{position:relative;overflow:hidden;background:linear-gradient(150deg,var(--rk-red),var(--rk-maroon) 55%,#3a0611);padding:40px 6%;display:flex}
+.rk-blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
+.rk-b1{width:420px;height:420px;right:-120px;top:-120px;background:var(--rk-orange);opacity:.35;animation:rkpulse 9s ease-in-out infinite}
+.rk-b2{width:380px;height:380px;left:-140px;bottom:-140px;background:var(--rk-blue);opacity:.45;animation:rkpulse 11s ease-in-out infinite reverse}
+@keyframes rkpulse{50%{transform:scale(1.2)}}
+.rk-brand-inner{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-between;gap:32px;width:100%}
+.rk-logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:#fff!important;text-decoration:none!important;line-height:1.2}
+.rk-logo b{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#3a0611;border:1.5px solid var(--rk-yellow);color:var(--rk-yellow);font-size:15px}
+.rk-logo small{display:block;font-size:11px;font-weight:500;color:#ffd9b0}
+.rk-hero{display:flex;align-items:center;gap:32px}
+.rk-photo{flex:none;width:210px;aspect-ratio:395/545;border-radius:120px 120px 24px 24px;overflow:hidden;border:3px solid var(--rk-yellow);box-shadow:0 0 0 8px rgba(255,214,10,.12),0 30px 70px rgba(0,0,0,.45);animation:rkfloat 6s ease-in-out infinite}
+.rk-photo img{width:100%;height:100%;object-fit:cover;object-position:top}
+@keyframes rkfloat{50%{transform:translateY(-10px)}}
+.rk-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--rk-yellow);background:rgba(0,0,0,.25);border:1px solid var(--rk-line)}
+.rk-badge i{width:7px;height:7px;border-radius:50%;background:var(--rk-yellow);box-shadow:0 0 10px var(--rk-yellow)}
+.rk-copy h1{font-size:clamp(30px,3.4vw,46px);line-height:1.3;font-weight:900;margin:16px 0 12px;color:#fff}
+.rk-grad{background:linear-gradient(90deg,#ffe14d,#ffb703 45%,#ff7a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rk-copy p{color:#ffe3cc;line-height:1.8;margin:0 0 18px;max-width:420px}
+.rk-pills{display:flex;flex-wrap:wrap;gap:8px}
+.rk-pills span{padding:7px 13px;border-radius:99px;background:rgba(0,0,0,.25);border:1px solid var(--rk-line);font-size:12.5px;color:#ffe3cc}
+.rk-pills b{color:var(--rk-yellow)}
+.rk-wa{display:flex;align-items:center;gap:12px;align-self:flex-start;padding:12px 20px;border-radius:16px;background:var(--rk-wa);color:#05320f!important;font-weight:800;text-decoration:none!important;box-shadow:0 10px 30px rgba(37,211,102,.35);transition:transform .2s,box-shadow .2s;line-height:1.3}
+.rk-wa:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(37,211,102,.55)}
+.rk-wa small{display:block;font-weight:600;font-size:12px}
+/* form side */
+.rk-form{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 6% 50px;background:radial-gradient(600px circle at 80% 10%,rgba(255,122,0,.12),transparent 60%),var(--rk-bg)}
+.rk-back{position:absolute;top:24px;right:6%;color:var(--rk-mut)!important;font-size:14px;text-decoration:none!important}
+.rk-back:hover{color:var(--rk-yellow)!important}
+.rk-form>div{width:100%;max-width:420px}
+.rk-form section{width:100%}
+.rk-form .page-card{background:rgba(255,255,255,.04)!important;border:1px solid var(--rk-line)!important;border-radius:24px!important;padding:34px 30px!important;box-shadow:0 30px 80px rgba(0,0,0,.45)!important;max-width:420px!important;width:100%!important;margin:0 auto!important;animation:rkin .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes rkin{from{opacity:0;transform:translateY(24px)}}
+.rk-form .app-logo{display:none!important}
+.rk-form .page-card-head::before{content:"RP";width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-weight:900;font-size:17px;background:linear-gradient(135deg,var(--rk-red),var(--rk-maroon));border:1.5px solid var(--rk-yellow);color:var(--rk-yellow)}
+.rk-form h4,.rk-form .text-ink-gray-9{color:#fff!important;font-weight:800!important;font-size:26px!important;line-height:1.35!important}
+.rk-form .page-card-subtitle,.rk-form .text-ink-gray-6,.rk-form .text-ink-gray-5,.rk-form label{color:var(--rk-mut)!important}
+.rk-form label{font-size:14px!important;font-weight:600}
+.rk-form .form-control{background:rgba(0,0,0,.35)!important;border:1.5px solid rgba(255,248,236,.15)!important;color:#fff!important;border-radius:12px!important;height:48px!important;padding:0 14px!important;font-size:15px!important;transition:border-color .2s,box-shadow .2s}
+.rk-form .form-control::placeholder{color:rgba(217,191,176,.5)!important}
+.rk-form .form-control:focus{border-color:var(--rk-yellow)!important;box-shadow:0 0 0 4px rgba(255,214,10,.15)!important;outline:none}
+.rk-form .toggle-password{color:var(--rk-mut)!important;fill:none;stroke:currentColor}
+.rk-form .es-button{height:50px!important;border-radius:12px!important;font-weight:800!important;font-size:15px!important;font-family:inherit!important;display:flex!important;align-items:center;justify-content:center;transition:box-shadow .3s,transform .15s}
+.rk-form .es-button[data-variant="solid"]{background:linear-gradient(135deg,#ffe14d,#ffb703)!important;color:#3a0611!important;border:0!important;box-shadow:0 8px 28px rgba(255,183,3,.3)}
+.rk-form .es-button[data-variant="solid"]:hover{box-shadow:0 8px 40px rgba(255,183,3,.6)}
+.rk-form .es-button:active{transform:scale(.98)}
+.rk-form .es-button:not([data-variant="solid"]){background:transparent!important;color:var(--rk-txt)!important;border:1.5px solid rgba(255,248,236,.25)!important}
+.rk-form .es-button:not([data-variant="solid"]):hover{border-color:var(--rk-yellow)!important;color:var(--rk-yellow)!important}
+.rk-form a{color:var(--rk-yellow)!important}
+.rk-form .sign-up-message{color:var(--rk-mut)!important;font-size:14px!important}
+.rk-form .sign-up-message a{font-weight:700}
+.rk-form .alert,.rk-form [class*="alert-banner"]{border-radius:12px!important}
+.rk-form .text-ink-red-8,.rk-form .field-error{color:#ff8a8a!important}
+/* mobile: brand panel becomes a compact header */
+@media(max-width:900px){
+  .rk-login{grid-template-columns:1fr}
+  .rk-brand{padding:22px 6% 26px}
+  .rk-brand-inner{gap:18px}
+  .rk-hero{gap:16px}
+  .rk-photo{width:84px;border-radius:50%;aspect-ratio:1;animation:none}
+  .rk-copy h1{font-size:24px;margin:10px 0 0}
+  .rk-copy p,.rk-pills,.rk-badge{display:none}
+  .rk-wa{padding:10px 16px;font-size:14px}
+  .rk-form{padding:56px 5% 40px;justify-content:flex-start}
+  .rk-back{top:18px}
+  .rk-form .page-card{padding:26px 20px!important}
+}
+@media(prefers-reduced-motion:reduce){.rk-login *{animation:none!important;transition:none!important}}
