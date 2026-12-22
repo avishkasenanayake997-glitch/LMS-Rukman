@@ -62,7 +62,29 @@ def get_sidebar_settings():
 			row["hidden"] = 1
 	for key in hidden:
 		settings[key] = 0
+	if _is_reviewer():
+		# Admins review student sign ups on /student-approvals (signup.py). The row
+		# lands in the sidebar's "More" group, like any Route row.
+		settings.setdefault("sidebar_rows", []).append(
+			{
+				"name": "rk-student-approvals",
+				"name1": "student_approvals",
+				"item_type": "Route",
+				"is_standard": 0,
+				"hidden": 0,
+				"label": "ශිෂ්‍ය අනුමැතිය",
+				"icon": "UserCheck",
+				"to": "/student-approvals",
+				"open_in_new_window": 0,
+			}
+		)
 	return settings
+
+
+def _is_reviewer() -> bool:
+	from rukman_classes.signup import is_reviewer
+
+	return frappe.session.user != "Guest" and is_reviewer()
 
 
 # Courses and batches: enrolled only ----------------------------------------

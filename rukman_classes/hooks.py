@@ -321,3 +321,7 @@ doc_events = {
 	"LMS Course": {"validate": "rukman_classes.access.no_certification"},
 	"LMS Batch": {"validate": "rukman_classes.access.no_certification"},
 }
+
+# Student sign up (signup.py, www/login.html): our form replaces Frappe's email-only one.
+signup_form_template = "rukman_classes/templates/signup.html"
+override_whitelisted_methods["frappe.core.doctype.user.user.sign_up"] = "rukman_classes.signup.block_frappe_sign_up"

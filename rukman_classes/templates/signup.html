@@ -1,0 +1,100 @@
+{#- Student sign-up form, shown on /login#signup in place of Frappe's email-only form.
+    Hooked in with `signup_form_template` (hooks.py); submitted to rukman_classes.signup.sign_up
+    by the script in www/login.html. Its class is not .form-signup, so Frappe's login.js leaves it alone. -#}
+{% from "templates/includes/login/macros.html" import alert_banner %}
+<form class="rk-signup flex flex-col gap-6" role="form" novalidate enctype="multipart/form-data">
+	<div class="rk-signup-done hidden">
+		<div class="rk-done-icon">✓</div>
+		<h5>ලියාපදිංචිය සාර්ථකයි!</h5>
+		<p>ඔබගේ ගිණුම පරිපාලක විසින් අනුමත කළ පසු, ඔබේ <b>පරිශීලක නාමය</b> සහ <b>මුරපදය</b> භාවිතයෙන් ඇතුළු විය හැක.</p>
+		<a href="#login" class="es-button w-full" data-variant="solid">ඇතුළු වීමේ පිටුවට</a>
+	</div>
+
+	<div class="rk-signup-fields page-card-body flex flex-col gap-4">
+		{{ alert_banner("error") }}
+
+		<div class="rk-grid">
+			<div class="form-group flex flex-col items-start gap-1.5 mb-0">
+				<label class="text-base text-ink-gray-5 w-full mb-0" for="rk_full_name">සම්පූර්ණ නම <span class="rk-req">*</span></label>
+				<input type="text" id="rk_full_name" name="full_name" class="form-control" required autocomplete="name"
+					placeholder="උදා: කසුන් ප්‍රසාද් පෙරේරා" maxlength="140">
+				<p class="field-error text-base text-ink-red-8 mb-0"></p>
+			</div>
+
+			<div class="form-group flex flex-col items-start gap-1.5 mb-0">
+				<label class="text-base text-ink-gray-5 w-full mb-0" for="rk_nic">ජා.හැ. අංකය (NIC) <span class="rk-req">*</span></label>
+				<input type="text" id="rk_nic" name="nic" class="form-control" required autocomplete="off"
+					placeholder="199012345678 / 901234567V" maxlength="12">
+				<p class="field-error text-base text-ink-red-8 mb-0"></p>
+			</div>
+
+			<div class="form-group flex flex-col items-start gap-1.5 mb-0">
+				<label class="text-base text-ink-gray-5 w-full mb-0" for="rk_mobile_no">ජංගම අංකය <span class="rk-req">*</span></label>
+				<input type="tel" id="rk_mobile_no" name="mobile_no" class="form-control" required autocomplete="tel"
+					placeholder="07X XXX XXXX" maxlength="15">
+				<p class="field-error text-base text-ink-red-8 mb-0"></p>
+			</div>
+
+			<div class="form-group flex flex-col items-start gap-1.5 mb-0">
+				<label class="text-base text-ink-gray-5 w-full mb-0 rk-label-row" for="rk_whatsapp_no">
+					<span>WhatsApp <span class="rk-opt">(අත්‍යවශ්‍ය නැත)</span></span>
+					<span class="rk-check"><input type="checkbox" id="rk_same_whatsapp"> ජංගම අංකයම</span>
+				</label>
+				<input type="tel" id="rk_whatsapp_no" name="whatsapp_no" class="form-control" autocomplete="off"
+					placeholder="07X XXX XXXX" maxlength="15">
+				<p class="field-error text-base text-ink-red-8 mb-0"></p>
+			</div>
+
+			<div class="form-group flex flex-col items-start gap-1.5 mb-0 rk-span2">
+				<label class="text-base text-ink-gray-5 w-full mb-0" for="rk_address">ලිපිනය <span class="rk-req">*</span></label>
+				<input type="text" id="rk_address" name="address" class="form-control" required autocomplete="street-address"
+					placeholder="නිවස අංකය, වීදිය, නගරය" maxlength="300">
+				<p class="field-error text-base text-ink-red-8 mb-0"></p>
+			</div>
+
+			<div class="form-group flex flex-col items-start gap-1.5 mb-0">
+				<label class="text-base text-ink-gray-5 w-full mb-0" for="rk_username">පරිශීලක නාමය <span class="rk-req">*</span></label>
+				<input type="text" id="rk_username" name="username" class="form-control" required autocomplete="username"
+					placeholder="ජංගම අංකය හෝ ඊමේල්" maxlength="140" title="ඇතුළු වීමට භාවිත කරන්නේ මෙයයි">
+				<p class="field-error text-base text-ink-red-8 mb-0"></p>
+			</div>
+
+			<div class="form-group flex flex-col items-start gap-1.5 mb-0">
+				<label class="text-base text-ink-gray-5 w-full mb-0" for="rk_photo">ඡායාරූපය <span class="rk-opt">(2MB ට අඩු)</span></label>
+				<label class="rk-photo-pick" for="rk_photo">
+					<span class="rk-photo-preview" aria-hidden="true"></span>
+					<span class="rk-photo-text">ඡායාරූපයක් තෝරන්න</span>
+					<input type="file" id="rk_photo" name="photo" accept="image/jpeg,image/png,image/webp">
+				</label>
+				<p class="field-error text-base text-ink-red-8 mb-0"></p>
+			</div>
+
+			<div class="form-group flex flex-col items-start gap-1.5 mb-0">
+				<label class="text-base text-ink-gray-5 w-full mb-0" for="rk_password">මුරපදය <span class="rk-req">*</span></label>
+				<div class="rk-pw">
+					<input type="password" id="rk_password" name="password" class="form-control" required
+						autocomplete="new-password" placeholder="අවම අකුරු 8ක්" minlength="8">
+					<button type="button" class="rk-eye" data-for="rk_password" aria-label="මුරපදය පෙන්වන්න">👁</button>
+				</div>
+				<p class="field-error text-base text-ink-red-8 mb-0"></p>
+			</div>
+
+			<div class="form-group flex flex-col items-start gap-1.5 mb-0">
+				<label class="text-base text-ink-gray-5 w-full mb-0" for="rk_confirm_password">මුරපදය නැවත <span class="rk-req">*</span></label>
+				<div class="rk-pw">
+					<input type="password" id="rk_confirm_password" name="confirm_password" class="form-control" required
+						autocomplete="new-password" placeholder="නැවත ඇතුළත් කරන්න">
+					<button type="button" class="rk-eye" data-for="rk_confirm_password" aria-label="මුරපදය පෙන්වන්න">👁</button>
+				</div>
+				<p class="field-error text-base text-ink-red-8 mb-0"></p>
+			</div>
+		</div>
+	</div>
+
+	<div class="rk-signup-actions page-card-actions flex flex-col gap-3">
+		<button class="es-button w-full rk-btn-signup" data-variant="solid" type="submit">ලියාපදිංචි වන්න</button>
+		<p class="text-center sign-up-message text-p-sm text-ink-gray-6 mt-auto mb-0">
+			දැනටමත් ගිණුමක් තිබේද? <a href="#login" class="text-p-sm-semibold text-ink-gray-6">ඇතුළු වන්න</a>
+		</p>
+	</div>
+</form>
