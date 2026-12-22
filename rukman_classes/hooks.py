@@ -337,3 +337,7 @@ permission_query_conditions = {
 	doctype: "rukman_classes.access.deny_unused_query"
 	for doctype in ("Job Opportunity", "LMS Job Application", "LMS Programming Exercise", "LMS Programming Exercise Submission")
 }
+
+# Sinhala / English (i18n.py). LMS UI strings: translations/si.csv.
+on_session_creation = ["rukman_classes.i18n.on_login"]
+jinja = {"methods": ["rukman_classes.i18n.jinja_t", "rukman_classes.i18n.current_lang"]}

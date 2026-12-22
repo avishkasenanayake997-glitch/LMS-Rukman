@@ -4,11 +4,14 @@
  * The LMS app itself is not modified. The server enforces the same rules
  * (rukman_classes/access.py); this file only keeps the UI in step with them.
  *
- * window.rkLms = { student: true|false } is set by _lms.html.
+ * window.rkLms = { student: true|false, lang: "si"|"en" } is set by _lms.html.
  */
 ;(function () {
 	var cfg = window.rkLms || {}
 	var root = document.documentElement
+	var LANG = cfg.lang === 'en' ? 'en' : 'si'
+	// Our own text, in the language the visitor picked (LMS strings come from translations/si.csv).
+	function T(si, en) { return LANG === 'en' ? en : si }
 
 	/* ---- Pages nobody (or no student) may open: send them to the courses list. */
 
@@ -50,15 +53,21 @@
 	if (cfg.student) root.classList.add('rk-student')
 
 	// Exact label text -> new text.
+	// Keys are the text as the LMS shows it: English, or its Sinhala from si.csv.
 	var RENAME = {
-		'Pricing and certification': 'Pricing',
-		'Enrollment & Certification': 'Enrollment',
+		'Pricing and certification': T('මිල', 'Pricing'),
+		'Enrollment & Certification': T('ලියාපදිංචිය', 'Enrollment'),
 	}
 	if (cfg.student) {
 		// Course and batch lists show a student only what they are enrolled in.
-		RENAME['All Courses'] = 'My Courses'
-		RENAME['Upcoming Batches'] = 'My Batches'
-		RENAME['Enrolled Batches'] = 'My Batches'
+		var myCourses = T('මගේ පාඨමාලා', 'My Courses')
+		var myBatches = T('මගේ පන්ති', 'My Batches')
+		RENAME['All Courses'] = myCourses
+		RENAME['සියලු පාඨමාලා'] = myCourses
+		RENAME['Upcoming Batches'] = myBatches
+		RENAME['ඉදිරි පන්ති'] = myBatches
+		RENAME['Enrolled Batches'] = myBatches
+		RENAME['ලියාපදිංචි පන්ති'] = myBatches
 	}
 
 	// Form controls about unused features (certificates, programming exercises):
@@ -150,15 +159,15 @@
 	function renderCard(d, username) {
 		var phone = d.mobile_no ? '<a href="tel:' + esc(d.mobile_no) + '">' + esc(d.mobile_no) + '</a>' : ''
 		var wa = d.whatsapp_no ? '<a href="' + waLink(d.whatsapp_no) + '" target="_blank" rel="noopener">' + esc(d.whatsapp_no) + '</a>' : ''
-		var rows = row('සම්පූර්ණ නම', esc(d.full_name)) + row('පරිශීලක නාමය', esc(d.username)) + row('WhatsApp අංකය', wa)
+		var rows = row(T('සම්පූර්ණ නම', 'Full name'), esc(d.full_name)) + row(T('පරිශීලක නාමය', 'Username'), esc(d.username)) + row(T('WhatsApp අංකය', 'WhatsApp number'), wa)
 		// Private part: the person themselves and admins (the server leaves it out for anyone else).
 		if (d.kind === 'student' || d.private) {
-			rows = row('සම්පූර්ණ නම', esc(d.full_name)) +
-				row('ජා.හැ. අංකය (NIC)', esc(d.nic)) +
-				row('පරිශීලක නාමය', esc(d.username)) +
-				row('ජංගම අංකය', phone) +
-				row('WhatsApp අංකය', wa) +
-				row('ලිපිනය', esc(d.address))
+			rows = row(T('සම්පූර්ණ නම', 'Full name'), esc(d.full_name)) +
+				row(T('ජා.හැ. අංකය (NIC)', 'NIC number'), esc(d.nic)) +
+				row(T('පරිශීලක නාමය', 'Username'), esc(d.username)) +
+				row(T('ජංගම අංකය', 'Mobile number'), phone) +
+				row(T('WhatsApp අංකය', 'WhatsApp number'), wa) +
+				row(T('ලිපිනය', 'Address'), esc(d.address))
 		}
 
 		var card = document.createElement('div')
@@ -167,14 +176,14 @@
 		card.dataset.user = username
 		card.innerHTML =
 			'<div class="rk-dhead mb-3">' +
-				'<h2 class="text-lg-semibold text-ink-gray-9">පෞද්ගලික විස්තර</h2>' +
+				'<h2 class="text-lg-semibold text-ink-gray-9">' + T('පෞද්ගලික විස්තර', 'Personal details') + '</h2>' +
 				(d.is_self ? '<button type="button" class="rk-dedit text-base text-ink-gray-8">' +
 					'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>' +
-					'<span>වෙනස් කරන්න</span></button>' : '') +
+					'<span>' + T('වෙනස් කරන්න', 'Edit') + '</span></button>' : '') +
 			'</div>' +
 			'<dl class="rk-dgrid">' + rows + '</dl>' +
 			(d.is_self && d.kind === 'student'
-				? '<p class="text-p-sm text-ink-gray-5 mt-3">නම හෝ ජා.හැ. අංකය වෙනස් කිරීමට පරිපාලක අමතන්න.</p>'
+				? '<p class="text-p-sm text-ink-gray-5 mt-3">' + T('නම හෝ ජා.හැ. අංකය වෙනස් කිරීමට පරිපාලක අමතන්න.', 'To change your name or NIC, contact an admin.') + '</p>'
 				: '')
 
 		var edit = card.querySelector('.rk-dedit')
@@ -187,12 +196,12 @@
 		wrap.className = 'rk-modal'
 		wrap.innerHTML =
 			'<form class="rk-modal-box" novalidate>' +
-				'<h3 class="text-xl-semibold text-ink-gray-9">පෞද්ගලික විස්තර</h3>' +
-				'<label>ජංගම අංකය *<input name="mobile_no" type="tel" value="' + esc(d.mobile_no) + '" maxlength="15"><small></small></label>' +
-				'<label>WhatsApp අංකය<input name="whatsapp_no" type="tel" value="' + esc(d.whatsapp_no || '') + '" maxlength="15"><small></small></label>' +
-				'<label>ලිපිනය' + (d.kind === 'staff' ? '' : ' *') + '<textarea name="address" rows="3" maxlength="300">' + esc(d.address) + '</textarea><small></small></label>' +
-				'<div class="rk-modal-actions"><button type="button" class="rk-btn-ghost">අවලංගු කරන්න</button>' +
-				'<button type="submit" class="rk-btn-solid">සුරකින්න</button></div>' +
+				'<h3 class="text-xl-semibold text-ink-gray-9">' + T('පෞද්ගලික විස්තර', 'Personal details') + '</h3>' +
+				'<label>' + T('ජංගම අංකය', 'Mobile number') + ' *<input name="mobile_no" type="tel" value="' + esc(d.mobile_no) + '" maxlength="15"><small></small></label>' +
+				'<label>' + T('WhatsApp අංකය', 'WhatsApp number') + '<input name="whatsapp_no" type="tel" value="' + esc(d.whatsapp_no || '') + '" maxlength="15"><small></small></label>' +
+				'<label>' + T('ලිපිනය', 'Address') + (d.kind === 'staff' ? '' : ' *') + '<textarea name="address" rows="3" maxlength="300">' + esc(d.address) + '</textarea><small></small></label>' +
+				'<div class="rk-modal-actions"><button type="button" class="rk-btn-ghost">' + T('අවලංගු කරන්න', 'Cancel') + '</button>' +
+				'<button type="submit" class="rk-btn-solid">' + T('සුරකින්න', 'Save') + '</button></div>' +
 			'</form>'
 		function close() { wrap.remove() }
 		wrap.addEventListener('click', function (e) { if (e.target === wrap) close() })
@@ -214,7 +223,7 @@
 				.then(function (r) {
 					var res = r.message || {}
 					if (!res.ok) {
-						var errors = res.errors || { mobile_no: 'අසාර්ථකයි. නැවත උත්සාහ කරන්න.' }
+						var errors = res.errors || { mobile_no: T('අසාර්ථකයි. නැවත උත්සාහ කරන්න.', 'Failed. Please try again.') }
 						Object.keys(errors).forEach(function (k) {
 							var input = form.querySelector('[name="' + k + '"]')
 							if (input) input.parentNode.querySelector('small').textContent = errors[k]
@@ -266,4 +275,30 @@
 		requestAnimationFrame(function () { syncQueued = false; syncProfileCard() })
 	}).observe(root, { childList: true, subtree: true })
 	window.addEventListener('popstate', syncProfileCard)
+
+	/* ---- Language switch (සිං / EN). Sets User.language and the preferred_language cookie
+	   (rukman_classes.i18n.switch_language) and comes back to the same page. */
+	function addLanguageSwitch() {
+		if (document.getElementById('rk-lang') || !document.body) return
+		var here = location.pathname + location.search + location.hash
+		var link = function (lang, label, title) {
+			return '<a href="/api/method/rukman_classes.i18n.switch_language?lang=' + lang +
+				'&redirect_to=' + encodeURIComponent(here) + '" class="' + (LANG === lang ? 'active' : '') +
+				'" title="' + title + '" lang="' + lang + '">' + label + '</a>'
+		}
+		var el = document.createElement('nav')
+		el.id = 'rk-lang'
+		el.setAttribute('aria-label', 'Language / භාෂාව')
+		el.innerHTML = link('si', 'සිං', 'සිංහල') + link('en', 'EN', 'English')
+		// Keep the return path current as the app navigates.
+		var refresh = function (e) {
+			var a = e.target.closest && e.target.closest('a')
+			if (a) a.href = a.href.replace(/redirect_to=[^&]*/, 'redirect_to=' + encodeURIComponent(location.pathname + location.search + location.hash))
+		}
+		el.addEventListener('mousedown', refresh)
+		el.addEventListener('focusin', refresh)
+		document.body.appendChild(el)
+	}
+	if (document.body) addLanguageSwitch()
+	else document.addEventListener('DOMContentLoaded', addLanguageSwitch)
 })()

@@ -10,7 +10,7 @@
 		}
 	} catch (e) {}
 </script>
-<script>window.rkLms = { student: {{ "true" if rk_is_student else "false" }} }</script>
+<script>window.rkLms = { student: {{ "true" if rk_is_student else "false" }}, lang: {{ rk_lang | tojson }} }</script>
 <script src="/assets/rukman_classes/js/lms_tweaks.js?v={{ rk_tweaks_version }}"></script>
 <style>
 	/* Certificates are not used in this LMS: the profile's Certificates tab goes. */

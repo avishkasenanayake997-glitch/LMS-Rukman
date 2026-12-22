@@ -1,6 +1,6 @@
 {% extends "frappe/www/login.html" %}
 
-{% block title %}ඇතුළු වන්න | නීතිඥ රුක්මන් පලිහපිටිය{% endblock %}
+{% block title %}{{ jinja_t("ඇතුළු වන්න | නීතිඥ රුක්මන් පලිහපිටිය", "Sign in | Attorney-at-Law Rukman Palihapitiya") }}{% endblock %}
 
 {% block head_include %}
 {{ super() }}
@@ -16,27 +16,33 @@
 	<aside class="rk-brand">
 		<span class="rk-blob rk-b1"></span><span class="rk-blob rk-b2"></span>
 		<div class="rk-brand-inner">
-			<a href="{{ landing_url }}" class="rk-logo"><b>RP</b><span>රුක්මන් පලිහපිටිය<small>Attorney-at-Law · Exam Classes</small></span></a>
+			<a href="{{ landing_url }}" class="rk-logo"><b>RP</b><span>{{ jinja_t("රුක්මන් පලිහපිටිය", "Rukman Palihapitiya") }}<small>Attorney-at-Law · Exam Classes</small></span></a>
 			<div class="rk-hero">
-				<div class="rk-photo"><img src="/assets/rukman_classes/img/rukman-hero.webp" alt="නීතිඥ රුක්මන් පලිහපිටිය" width="395" height="545"></div>
+				<div class="rk-photo"><img src="/assets/rukman_classes/img/rukman-hero.webp" alt="{{ jinja_t("නීතිඥ රුක්මන් පලිහපිටිය", "Attorney-at-Law Rukman Palihapitiya") }}" width="395" height="545"></div>
 				<div class="rk-copy">
-					<span class="rk-badge"><i></i>රජයේ තරග විභාග · Zoom සජීවී පන්ති</span>
-					<h1>ඔබේ පන්තියට <span class="rk-grad">ඇතුළු වන්න</span></h1>
-					<p>සජීවී පන්ති, පාඩම් නැවත බැලීම, ප්‍රශ්න පත්‍ර සහ ඔබේ ප්‍රගතිය එකම තැනකින්.</p>
+					<span class="rk-badge"><i></i>{{ jinja_t("රජයේ තරග විභාග · Zoom සජීවී පන්ති", "Government competitive exams · Live Zoom classes") }}</span>
+					<h1>{% if rk_lang == "en" %}<span class="rk-grad">Sign in</span> to your class{% else %}ඔබේ පන්තියට <span class="rk-grad">ඇතුළු වන්න</span>{% endif %}</h1>
+					<p>{{ jinja_t("සජීවී පන්ති, පාඩම් නැවත බැලීම, ප්‍රශ්න පත්‍ර සහ ඔබේ ප්‍රගතිය එකම තැනකින්.", "Live classes, lesson recordings, question papers and your progress, all in one place.") }}</p>
 					<div class="rk-pills">
-						<span>✓ ආරම්භක සම්මන්ත්‍රණය <b>නොමිලේ</b></span>
-						<span>🏆 ඉහළම IQ <b>96%</b></span>
+						<span>✓ {% if rk_lang == "en" %}Introductory seminar <b>free</b>{% else %}ආරම්භක සම්මන්ත්‍රණය <b>නොමිලේ</b>{% endif %}</span>
+						<span>🏆 {{ jinja_t("ඉහළම IQ", "Top IQ score") }} <b>96%</b></span>
 					</div>
 				</div>
 			</div>
-			<a class="rk-wa" href="https://wa.me/94716222154?text={{ 'ආයුබෝවන්, පන්ති ගැන විස්තර දැනගන්න කැමතියි.'|urlencode }}" target="_blank" rel="noopener">
+			<a class="rk-wa" href="https://wa.me/94716222154?text={{ jinja_t('ආයුබෝවන්, පන්ති ගැන විස්තර දැනගන්න කැමතියි.', 'Hello, I would like to know more about the classes.')|urlencode }}" target="_blank" rel="noopener">
 				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.7A9 9 0 1 1 12 21a9 9 0 0 1-4.3-1.1zM8.5 8.5c0 3.5 3.5 7 7 7l1.5-1.8-2.2-1-1 1c-1.3-.5-2.5-1.7-3-3l1-1-1-2.2z"/></svg>
-				<span>තවම ලියාපදිංචි නැද්ද?<small>WhatsApp {{ main_whatsapp }}</small></span>
+				<span>{{ jinja_t("තවම ලියාපදිංචි නැද්ද?", "Not registered yet?") }}<small>WhatsApp {{ main_whatsapp }}</small></span>
 			</a>
 		</div>
 	</aside>
 	<main class="rk-form">
-		<a href="{{ landing_url }}" class="rk-back">← මුල් පිටුවට</a>
+		<div class="rk-topbar">
+			<a href="{{ landing_url }}" class="rk-back">← {{ jinja_t("මුල් පිටුවට", "Home") }}</a>
+			<nav class="rk-lang-switch" aria-label="Language">
+				<a href="/api/method/rukman_classes.i18n.switch_language?lang=si&amp;redirect_to=/login" lang="si"{% if rk_lang == "si" %} class="active" aria-current="true"{% endif %}>සිං</a>
+				<a href="/api/method/rukman_classes.i18n.switch_language?lang=en&amp;redirect_to=/login" lang="en"{% if rk_lang == "en" %} class="active" aria-current="true"{% endif %}>EN</a>
+			</nav>
+		</div>
 		{{ super() }}
 	</main>
 </div>
@@ -45,27 +51,30 @@
 {% block script %}
 {{ super() }}
 <script>
-// Sinhala labels for Frappe's login form. Only text changes; Frappe's login code is untouched.
+const RK_EN = {{ 'true' if rk_lang == 'en' else 'false' }};
+const T = (si, en) => (RK_EN ? en : si);
+
+// Labels for Frappe's login form, in the chosen language. Only text changes; Frappe's login code is untouched.
 (function () {
 	const set = (sel, txt, html) => document.querySelectorAll(sel).forEach((el) => html ? (el.innerHTML = txt) : (el.textContent = txt));
 	const head = (sec, h, p) => { set(`.${sec} .page-card-head h4`, h); set(`.${sec} .page-card-subtitle`, p); };
-	head("for-login", "ඇතුළු වන්න", "ආයුබෝවන්! ඔබේ ගිණුමට ඇතුළු වන්න.");
-	head("for-email-login", "ඇතුළු වන්න", "ආයුබෝවන්! ඔබේ ගිණුමට ඇතුළු වන්න.");
-	head("for-login-with-email-link", "ඊමේල් සබැඳියෙන් ඇතුළු වන්න", "ඔබේ ඊමේල් ලිපිනයට ඇතුළු වීමේ සබැඳියක් එවන්නම්.");
-	head("for-forgot", "මුරපදය අමතකද?", "ඔබේ ඊමේල් ලිපිනය දෙන්න. මුරපදය වෙනස් කරන සබැඳියක් එවන්නම්.");
-	head("for-signup", "ලියාපදිංචි වන්න", "ඔබේ ගිණුම සාදන්න.");
-	set('label[for="login_email"]', "පරිශීලක නාමය / ජංගම අංකය / ඊමේල්");
-	document.querySelectorAll("#login_email").forEach((el) => (el.placeholder = "07X XXX XXXX හෝ ඊමේල්"));
-	set('label[for="login_password"]', "මුරපදය");
-	set('label[for="forgot_email"], label[for="login_with_email_link_email"]', "ඊමේල්");
-	set('a[href="#forgot"]', "මුරපදය අමතකද?");
-	set('.form-login button[type="submit"]', "ඇතුළු වන්න");
-	set(".btn-login-with-email-link", "ඊමේල් සබැඳියෙන් ඇතුළු වන්න");
-	set('.btn-login-option[href="#login"]', "මුරපදයෙන් ඇතුළු වන්න");
-	set(".btn-forgot", "සබැඳිය යවන්න");
-	set('.sign-up-message a[href="#login"]', "← ආපසු ඇතුළු වීමට");
+	head("for-login", T("ඇතුළු වන්න", "Sign in"), T("ආයුබෝවන්! ඔබේ ගිණුමට ඇතුළු වන්න.", "Welcome! Sign in to your account."));
+	head("for-email-login", T("ඇතුළු වන්න", "Sign in"), T("ආයුබෝවන්! ඔබේ ගිණුමට ඇතුළු වන්න.", "Welcome! Sign in to your account."));
+	head("for-login-with-email-link", T("ඊමේල් සබැඳියෙන් ඇතුළු වන්න", "Sign in with an email link"), T("ඔබේ ඊමේල් ලිපිනයට ඇතුළු වීමේ සබැඳියක් එවන්නම්.", "We will email you a sign-in link."));
+	head("for-forgot", T("මුරපදය අමතකද?", "Forgot password?"), T("ඔබේ ඊමේල් ලිපිනය දෙන්න. මුරපදය වෙනස් කරන සබැඳියක් එවන්නම්.", "Enter your email and we will send you a link to reset your password."));
+	head("for-signup", T("ලියාපදිංචි වන්න", "Sign up"), T("ඔබේ ගිණුම සාදන්න.", "Create your account."));
+	set('label[for="login_email"]', T("පරිශීලක නාමය / ජංගම අංකය / ඊමේල්", "Username / mobile / email"));
+	document.querySelectorAll("#login_email").forEach((el) => (el.placeholder = T("07X XXX XXXX හෝ ඊමේල්", "07X XXX XXXX or email")));
+	set('label[for="login_password"]', T("මුරපදය", "Password"));
+	set('label[for="forgot_email"], label[for="login_with_email_link_email"]', T("ඊමේල්", "Email"));
+	set('a[href="#forgot"]', T("මුරපදය අමතකද?", "Forgot password?"));
+	set('.form-login button[type="submit"]', T("ඇතුළු වන්න", "Sign in"));
+	set(".btn-login-with-email-link", T("ඊමේල් සබැඳියෙන් ඇතුළු වන්න", "Sign in with an email link"));
+	set('.btn-login-option[href="#login"]', T("මුරපදයෙන් ඇතුළු වන්න", "Sign in with password"));
+	set(".btn-forgot", T("සබැඳිය යවන්න", "Send link"));
+	set('.sign-up-message a[href="#login"]', T("← ආපසු ඇතුළු වීමට", "← Back to sign in"));
 	set(".for-login .sign-up-message, .for-email-login .sign-up-message, .for-login-with-email-link .sign-up-message",
-		'ගිණුමක් නැද්ද? <a href="#signup">ලියාපදිංචි වන්න</a>', true);
+		T('ගිණුමක් නැද්ද? <a href="#signup">ලියාපදිංචි වන්න</a>', 'No account? <a href="#signup">Sign up</a>'), true);
 })();
 
 // Mobile numbers are stored as 0XXXXXXXXX: accept "077 123 4567" or "+94771234567" at sign in too.
@@ -78,16 +87,16 @@ document.addEventListener("submit", (event) => {
 	if (/^0[1-9]\d{8}$/.test(d)) input.value = d;
 }, true);
 
-// Sinhala login errors. A disabled account here is almost always a sign-up waiting for approval.
+// Friendlier login errors. A disabled account here is almost always a sign-up waiting for approval.
 frappe.ready(() => {
 	if (!window.login || !login.set_invalid) return;
 	const original = login.set_invalid;
 	login.set_invalid = function (message) {
 		const text = String(message || "");
 		if (/disabled/i.test(text)) {
-			message = "ඔබගේ ගිණුම තවම අනුමත කර නැත. පරිපාලක අනුමත කළ පසු ඇතුළු විය හැක.";
+			message = T("ඔබගේ ගිණුම තවම අනුමත කර නැත. පරිපාලක අනුමත කළ පසු ඇතුළු විය හැක.", "Your account is not approved yet. You can sign in once an administrator approves it.");
 		} else if (/invalid/i.test(text)) {
-			message = "පරිශීලක නාමය හෝ මුරපදය වැරදියි.";
+			message = T("පරිශීලක නාමය හෝ මුරපදය වැරදියි.", "Incorrect username or password.");
 		}
 		return original.call(this, message);
 	};
@@ -134,19 +143,19 @@ frappe.ready(() => {
 	const validate = () => {
 		const v = (id) => ($(id).value || "").trim();
 		const errors = {};
-		if (v("rk_full_name").length < 3) errors.full_name = "සම්පූර්ණ නම ඇතුළත් කරන්න.";
-		if (!nic(v("rk_nic"))) errors.nic = "වලංගු ජා.හැ.අංකයක් දෙන්න (උදා: 199012345678 හෝ 901234567V).";
-		if (v("rk_address").length < 5) errors.address = "ලිපිනය ඇතුළත් කරන්න.";
-		if (!phone(v("rk_mobile_no"))) errors.mobile_no = "වලංගු දුරකථන අංකයක් දෙන්න (උදා: 0771234567).";
-		if (v("rk_whatsapp_no") && !phone(v("rk_whatsapp_no"))) errors.whatsapp_no = "වලංගු WhatsApp අංකයක් දෙන්න.";
+		if (v("rk_full_name").length < 3) errors.full_name = T("සම්පූර්ණ නම ඇතුළත් කරන්න.", "Enter your full name.");
+		if (!nic(v("rk_nic"))) errors.nic = T("වලංගු ජා.හැ.අංකයක් දෙන්න (උදා: 199012345678 හෝ 901234567V).", "Enter a valid NIC (e.g. 199012345678 or 901234567V).");
+		if (v("rk_address").length < 5) errors.address = T("ලිපිනය ඇතුළත් කරන්න.", "Enter your address.");
+		if (!phone(v("rk_mobile_no"))) errors.mobile_no = T("වලංගු දුරකථන අංකයක් දෙන්න (උදා: 0771234567).", "Enter a valid phone number (e.g. 0771234567).");
+		if (v("rk_whatsapp_no") && !phone(v("rk_whatsapp_no"))) errors.whatsapp_no = T("වලංගු WhatsApp අංකයක් දෙන්න.", "Enter a valid WhatsApp number.");
 		if (!phone(v("rk_username")) && !email(v("rk_username")))
-			errors.username = "පරිශීලක නාමය ලෙස ජංගම අංකයක් හෝ ඊමේල් ලිපිනයක් දෙන්න.";
-		if ($("rk_password").value.length < 8) errors.password = "මුරපදයට අවම වශයෙන් අකුරු 8ක් තිබිය යුතුය.";
+			errors.username = T("පරිශීලක නාමය ලෙස ජංගම අංකයක් හෝ ඊමේල් ලිපිනයක් දෙන්න.", "Use a mobile number or an email address as the username.");
+		if ($("rk_password").value.length < 8) errors.password = T("මුරපදයට අවම වශයෙන් අකුරු 8ක් තිබිය යුතුය.", "The password must have at least 8 characters.");
 		else if ($("rk_password").value !== $("rk_confirm_password").value)
-			errors.confirm_password = "මුරපද දෙක සමාන නොවේ.";
+			errors.confirm_password = T("මුරපද දෙක සමාන නොවේ.", "The passwords do not match.");
 		const file = $("rk_photo").files[0];
-		if (file && !/^image\/(jpeg|png|webp)$/.test(file.type)) errors.photo = "JPG, PNG හෝ WEBP ඡායාරූපයක් තෝරන්න.";
-		else if (file && file.size > 2 * 1024 * 1024) errors.photo = "ඡායාරූපය 2MB ට වඩා කුඩා විය යුතුය.";
+		if (file && !/^image\/(jpeg|png|webp)$/.test(file.type)) errors.photo = T("JPG, PNG හෝ WEBP ඡායාරූපයක් තෝරන්න.", "Choose a JPG, PNG or WEBP photo.");
+		else if (file && file.size > 2 * 1024 * 1024) errors.photo = T("ඡායාරූපය 2MB ට වඩා කුඩා විය යුතුය.", "The photo must be smaller than 2MB.");
 		return errors;
 	};
 
@@ -171,7 +180,7 @@ frappe.ready(() => {
 		const preview = form.querySelector(".rk-photo-preview");
 		preview.style.backgroundImage = file ? `url(${URL.createObjectURL(file)})` : "";
 		preview.classList.toggle("has-photo", !!file);
-		form.querySelector(".rk-photo-text").textContent = file ? file.name : "ඡායාරූපයක් තෝරන්න";
+		form.querySelector(".rk-photo-text").textContent = file ? file.name : T("ඡායාරූපයක් තෝරන්න", "Choose a photo");
 	});
 
 	// Show / hide password.
@@ -194,7 +203,7 @@ frappe.ready(() => {
 
 		const label = btn.textContent;
 		btn.disabled = true;
-		btn.textContent = "යවමින්...";
+		btn.textContent = T("යවමින්...", "Sending...");
 		try {
 			const body = new FormData(form);
 			const res = await fetch("/api/method/rukman_classes.signup.sign_up", {
@@ -203,9 +212,9 @@ frappe.ready(() => {
 				headers: { Accept: "application/json", "X-Frappe-CSRF-Token": window.frappe?.csrf_token || "" },
 			});
 			const data = await res.json().catch(() => ({}));
-			if (res.status === 429) return showBanner("ඉතා වැඩි උත්සාහයන්. ටික වේලාවකින් නැවත උත්සාහ කරන්න.");
+			if (res.status === 429) return showBanner(T("ඉතා වැඩි උත්සාහයන්. ටික වේලාවකින් නැවත උත්සාහ කරන්න.", "Too many attempts. Please try again in a while."));
 			if (!res.ok) {
-				let msg = "යමක් වැරදී ගියා. නැවත උත්සාහ කරන්න.";
+				let msg = T("යමක් වැරදී ගියා. නැවත උත්සාහ කරන්න.", "Something went wrong. Please try again.");
 				try { msg = JSON.parse(JSON.parse(data._server_messages)[0]).message || msg; } catch (e) {}
 				return showBanner(msg);
 			}
@@ -218,13 +227,13 @@ frappe.ready(() => {
 			form.reset();
 			form.querySelector(".rk-photo-preview").style.backgroundImage = "";
 			form.querySelector(".rk-photo-preview").classList.remove("has-photo");
-			form.querySelector(".rk-photo-text").textContent = "ඡායාරූපයක් තෝරන්න";
+			form.querySelector(".rk-photo-text").textContent = T("ඡායාරූපයක් තෝරන්න", "Choose a photo");
 			form.querySelector(".rk-signup-fields").classList.add("hidden");
 			form.querySelector(".rk-signup-actions").classList.add("hidden");
 			form.querySelector(".rk-signup-done").classList.remove("hidden");
 			form.closest(".login-content")?.scrollIntoView({ behavior: "smooth", block: "start" });
 		} catch (e) {
-			showBanner("සම්බන්ධතාවය අසාර්ථකයි. ඔබේ අන්තර්ජාලය පරීක්ෂා කරන්න.");
+			showBanner(T("සම්බන්ධතාවය අසාර්ථකයි. ඔබේ අන්තර්ජාලය පරීක්ෂා කරන්න.", "Connection failed. Check your internet."));
 		} finally {
 			btn.disabled = false;
 			btn.textContent = label;

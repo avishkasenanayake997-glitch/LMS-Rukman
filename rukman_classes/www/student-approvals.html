@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="{{ rk_lang }}">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,14 +14,20 @@
 </head>
 <body>
 <header class="ap-top">
-	<a class="ap-back" href="{{ lms_path }}">← LMS වෙත</a>
+	<div class="ap-bar">
+		<a class="ap-back" href="{{ lms_path }}">← {{ jinja_t("LMS වෙත", "Back to LMS") }}</a>
+		<nav class="ap-lang" aria-label="Language">
+			<a href="/api/method/rukman_classes.i18n.switch_language?lang=si&amp;redirect_to=/student-approvals" lang="si"{% if rk_lang == "si" %} class="active" aria-current="true"{% endif %}>සිං</a>
+			<a href="/api/method/rukman_classes.i18n.switch_language?lang=en&amp;redirect_to=/student-approvals" lang="en"{% if rk_lang == "en" %} class="active" aria-current="true"{% endif %}>EN</a>
+		</nav>
+	</div>
 	<div>
 		<h1>{{ title }}</h1>
-		<p>නව සිසුන් ලියාපදිංචි වූ විට මෙහි පෙන්වයි. අනුමත කළ පසු පමණක් ඔවුන්ට ඇතුළු විය හැක.</p>
+		<p>{{ jinja_t("නව සිසුන් ලියාපදිංචි වූ විට මෙහි පෙන්වයි. අනුමත කළ පසු පමණක් ඔවුන්ට ඇතුළු විය හැක.", "New student sign-ups appear here. Students can sign in only after approval.") }}</p>
 	</div>
 </header>
 
-<nav class="ap-tabs" aria-label="තත්ත්වය">
+<nav class="ap-tabs" aria-label="{{ jinja_t("තත්ත්වය", "Status") }}">
 	{% for key, label in statuses.items() %}
 	<a href="?status={{ key | urlencode }}" class="{{ 'active' if key == status else '' }}">
 		{{ label }} <span>{{ counts[key] }}</span>
@@ -31,7 +37,7 @@
 
 <main class="ap-list">
 	{% if not profiles %}
-	<div class="ap-empty">මෙම කාණ්ඩයේ ලියාපදිංචි කිසිවක් නැත.</div>
+	<div class="ap-empty">{{ jinja_t("මෙම කාණ්ඩයේ ලියාපදිංචි කිසිවක් නැත.", "No sign-ups here.") }}</div>
 	{% endif %}
 
 	{% for p in profiles %}
@@ -46,22 +52,22 @@
 				<small>{{ p.name }} · {{ frappe.utils.pretty_date(p.creation) }}</small>
 			</div>
 			<dl>
-				<div><dt>ජා.හැ.අංකය</dt><dd>{{ p.nic }}</dd></div>
-				<div><dt>පරිශීලක නාමය</dt><dd>{{ p.username }}</dd></div>
-				<div><dt>ජංගම අංකය</dt><dd><a href="tel:{{ p.mobile_no }}">{{ p.mobile_no }}</a></dd></div>
+				<div><dt>{{ jinja_t("ජා.හැ.අංකය", "NIC") }}</dt><dd>{{ p.nic }}</dd></div>
+				<div><dt>{{ jinja_t("පරිශීලක නාමය", "Username") }}</dt><dd>{{ p.username }}</dd></div>
+				<div><dt>{{ jinja_t("ජංගම අංකය", "Mobile") }}</dt><dd><a href="tel:{{ p.mobile_no }}">{{ p.mobile_no }}</a></dd></div>
 				<div><dt>WhatsApp</dt><dd>
 					{% if p.whatsapp_no %}<a href="https://wa.me/94{{ p.whatsapp_no[1:] }}" target="_blank" rel="noopener">{{ p.whatsapp_no }}</a>{% else %}—{% endif %}
 				</dd></div>
-				{% if p.email %}<div><dt>ඊමේල්</dt><dd>{{ p.email }}</dd></div>{% endif %}
-				<div class="ap-wide"><dt>ලිපිනය</dt><dd>{{ p.address }}</dd></div>
+				{% if p.email %}<div><dt>{{ jinja_t("ඊමේල්", "Email") }}</dt><dd>{{ p.email }}</dd></div>{% endif %}
+				<div class="ap-wide"><dt>{{ jinja_t("ලිපිනය", "Address") }}</dt><dd>{{ p.address }}</dd></div>
 				{% if p.status != "Pending Approval" %}
 				<div class="ap-wide"><dt>{{ statuses[p.status] }}</dt><dd>{{ p.approved_by or "" }} · {{ frappe.utils.format_datetime(p.approved_on, "yyyy-MM-dd HH:mm") if p.approved_on else "" }}</dd></div>
 				{% endif %}
-				{% if p.rejection_reason %}<div class="ap-wide"><dt>හේතුව</dt><dd>{{ p.rejection_reason }}</dd></div>{% endif %}
+				{% if p.rejection_reason %}<div class="ap-wide"><dt>{{ jinja_t("හේතුව", "Reason") }}</dt><dd>{{ p.rejection_reason }}</dd></div>{% endif %}
 			</dl>
 			<div class="ap-actions">
-				{% if p.status != "Approved" %}<button class="ap-btn ap-approve" data-action="approve">✓ අනුමත කරන්න</button>{% endif %}
-				{% if p.status != "Rejected" %}<button class="ap-btn ap-reject" data-action="reject">✕ ප්‍රතික්ෂේප කරන්න</button>{% endif %}
+				{% if p.status != "Approved" %}<button class="ap-btn ap-approve" data-action="approve">✓ {{ jinja_t("අනුමත කරන්න", "Approve") }}</button>{% endif %}
+				{% if p.status != "Rejected" %}<button class="ap-btn ap-reject" data-action="reject">✕ {{ jinja_t("ප්‍රතික්ෂේප කරන්න", "Reject") }}</button>{% endif %}
 				<span class="ap-msg" role="status"></span>
 			</div>
 		</div>
@@ -72,16 +78,17 @@
 <script>
 (function () {
 	const csrf = {{ csrf_token | tojson }};
-	const LABEL = { approve: "අනුමත කළා ✓", reject: "ප්‍රතික්ෂේප කළා" };
+	const T = (si, en) => ({{ "true" if rk_lang == "en" else "false" }} ? en : si);
+	const LABEL = { approve: T("අනුමත කළා ✓", "Approved ✓"), reject: T("ප්‍රතික්ෂේප කළා", "Rejected") };
 
 	async function act(card, action) {
 		const body = new FormData();
 		body.append("profile", card.dataset.name);
 		if (action === "reject") {
-			const reason = prompt("ප්‍රතික්ෂේප කිරීමට හේතුව (අත්‍යවශ්‍ය නැත):", "");
+			const reason = prompt(T("ප්‍රතික්ෂේප කිරීමට හේතුව (අත්‍යවශ්‍ය නැත):", "Reason for rejecting (optional):"), "");
 			if (reason === null) return;
 			body.append("reason", reason);
-		} else if (!confirm("මෙම සිසුවාගේ ගිණුම අනුමත කරන්නද?")) {
+		} else if (!confirm(T("මෙම සිසුවාගේ ගිණුම අනුමත කරන්නද?", "Approve this student's account?"))) {
 			return;
 		}
 		const msg = card.querySelector(".ap-msg");
@@ -97,7 +104,7 @@
 			msg.textContent = LABEL[action];
 			card.classList.add("ap-done");
 		} catch (e) {
-			msg.textContent = "අසාර්ථකයි. නැවත උත්සාහ කරන්න.";
+			msg.textContent = T("අසාර්ථකයි. නැවත උත්සාහ කරන්න.", "Failed. Please try again.");
 			card.querySelectorAll("button").forEach((b) => (b.disabled = false));
 		}
 	}

@@ -15,6 +15,8 @@ import frappe
 from lms.lms import api as lms_api
 from lms.lms import utils as lms_utils
 
+from rukman_classes.i18n import t
+
 STAFF_ROLES = {"Moderator", "Course Creator", "Batch Evaluator", "System Manager"}
 HIDDEN_FOR_ALL = ("certifications", "jobs", "programming_exercises")
 HIDDEN_FOR_STUDENTS = ("statistics",)
@@ -80,7 +82,7 @@ def get_sidebar_settings():
 				"item_type": "Route",
 				"is_standard": 0,
 				"hidden": 0,
-				"label": "ශිෂ්‍ය අනුමැතිය",
+				"label": t("ශිෂ්‍ය අනුමැතිය", "Student approvals"),
 				"icon": "UserCheck",
 				"to": "/student-approvals",
 				"open_in_new_window": 0,

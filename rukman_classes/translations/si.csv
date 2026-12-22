@@ -1,0 +1,327 @@
+Home,මුල් පිටුව
+Search,සොයන්න
+Notifications,දැනුම්දීම්
+Courses,පාඨමාලා
+Programs,වැඩසටහන්
+Batches,පන්ති
+Statistics,සංඛ්‍යාලේඛන
+Quizzes,ප්‍රශ්නාවලි
+Assignments,පැවරුම්
+Contact Us,අප අමතන්න
+Collapse,හකුළන්න
+Expand,විහිදන්න
+More,තවත්
+Settings,සැකසුම්
+Log out,ඉවත් වන්න
+Log in,ඇතුළු වන්න
+Login,ඇතුළු වන්න
+My Profile,මගේ පැතිකඩ
+Profile,පැතිකඩ
+Theme,තේමාව
+Light,ආලෝක
+Dark,අඳුරු
+System,පද්ධතිය
+Apps,යෙදුම්
+Desk,Desk
+Help,උදව්
+Account,ගිණුම
+Learning,ඉගෙනීම
+Assessments,ඇගයීම්
+Dashboard,උපකරණ පුවරුව
+People,පුද්ගලයින්
+About,පිළිබඳ
+Achievements,ජයග්‍රහණ
+Edit Profile,පැතිකඩ සංස්කරණය
+Change password,මුරපදය වෙනස් කරන්න
+Refresh session,සැසිය නැවුම් කරන්න
+Session refreshed successfully,සැසිය නැවුම් කළා
+Failed to refresh session,සැසිය නැවුම් කිරීම අසාර්ථකයි
+No introduction,හැඳින්වීමක් නැත
+Complete your profile,ඔබේ පැතිකඩ සම්පූර්ණ කරන්න
+Highlight what makes you unique and show your skills.,ඔබේ විශේෂත්වය සහ හැකියාවන් පෙන්වන්න.
+Current password,වත්මන් මුරපදය
+New password,නව මුරපදය
+Confirm new password,නව මුරපදය තහවුරු කරන්න
+Update password,මුරපදය යාවත්කාලීන කරන්න
+Your password is updated,ඔබේ මුරපදය යාවත්කාලීන කළා
+The new passwords do not match.,නව මුරපද දෙක සමාන නොවේ.
+Could not update your password. Please try again.,මුරපදය යාවත්කාලීන කළ නොහැකි විය. නැවත උත්සාහ කරන්න.
+Forgot it? Email me a reset link,අමතකද? යළි සැකසීමේ සබැඳියක් ඊමේල් කරන්න
+Reset link sent. Check your email.,සබැඳිය යැව්වා. ඔබේ ඊමේල් බලන්න.
+Could not send the reset link. Please try again.,සබැඳිය යැවිය නොහැකි විය. නැවත උත්සාහ කරන්න.
+All Courses,සියලු පාඨමාලා
+My Courses,මගේ පාඨමාලා
+My Batches,මගේ පන්ති
+Upcoming Batches,ඉදිරි පන්ති
+Enrolled Batches,ලියාපදිංචි පන්ති
+All,සියල්ල
+Upcoming,ඉදිරියට
+Archived,අවසන් වූ
+Unpublished,ප්‍රකාශ නොකළ
+Published,ප්‍රකාශිත
+Enrolled,ලියාපදිංචි
+Created,මා සෑදූ
+New,නව
+Category,කාණ්ඩය
+Filters,පෙරහන්
+Clear filters,පෙරහන් ඉවත් කරන්න
+Load More,තවත් පෙන්වන්න
+See all,සියල්ල බලන්න
+View all {0},සියලු {0} බලන්න
+No results,ප්‍රතිඵල නැත
+No results found,ප්‍රතිඵල හමු නොවීය
+"Nothing matches ""{0}"". Try another search or clear the filters.","""{0}"" ට ගැළපෙන කිසිවක් නැත. වෙනත් සෙවුමක් උත්සාහ කරන්න හෝ පෙරහන් ඉවත් කරන්න."
+Nothing matches the filters applied. Try changing or clearing them.,යෙදූ පෙරහන්වලට ගැළපෙන කිසිවක් නැත. ඒවා වෙනස් කරන්න හෝ ඉවත් කරන්න.
+No {0} Found,{0} හමු නොවීය
+No {0} match this filter,මෙම පෙරහනට ගැළපෙන {0} නැත
+No {0} match {1},{1} ට ගැළපෙන {0} නැත
+"There are no {0} currently. Keep an eye out, fresh learning experiences are on the way!",දැනට {0} නැත. නව ඉගෙනුම් අත්දැකීම් ඉක්මනින් එනු ඇත!
+No upcoming batches,ඉදිරි පන්ති නැත
+No archived batches,අවසන් වූ පන්ති නැත
+No unpublished batches,ප්‍රකාශ නොකළ පන්ති නැත
+No upcoming courses,ඉදිරි පාඨමාලා නැත
+No unpublished courses,ප්‍රකාශ නොකළ පාඨමාලා නැත
+No courses created,පාඨමාලා සාදා නැත
+No courses created by you,ඔබ සෑදූ පාඨමාලා නැත
+Loading…,පූරණය වෙමින්…
+Back,ආපසු
+Next,ඊළඟ
+Previous,පෙර
+Close,වසන්න
+Cancel,අවලංගු කරන්න
+Confirm,තහවුරු කරන්න
+Save,සුරකින්න
+Submit,ඉදිරිපත් කරන්න
+Edit,සංස්කරණය
+Delete,මකන්න
+Duplicate,අනුපිටපත් කරන්න
+Add,එක් කරන්න
+Start,අරඹන්න
+Retry,නැවත උත්සාහ කරන්න
+Try again,නැවත උත්සාහ කරන්න
+Error,දෝෂයකි
+Warning,අවවාදය
+Check your connection and try again.,ඔබේ සම්බන්ධතාවය පරීක්ෂා කර නැවත උත්සාහ කරන්න.
+The request did not get through. Try again.,ඉල්ලීම සාර්ථක වුණේ නැත. නැවත උත්සාහ කරන්න.
+Not saved,සුරැකී නැත
+Not Saved,සුරැකී නැත
+Not saved yet,තවම සුරැකී නැත
+No changes to save,සුරැකීමට වෙනසක් නැත
+Save your changes first,මුලින් ඔබේ වෙනස්කම් සුරකින්න
+More options,තවත් විකල්ප
+Options,විකල්ප
+Type,වර්ගය
+Date,දිනය
+Day,දිනය
+Hours,පැය
+Total,එකතුව
+Score,ලකුණු
+Percentage,ප්‍රතිශතය
+Free,නොමිලේ
+Featured,විශේෂිත
+Overview,සාරාංශය
+Notes,සටහන්
+Feedback,ප්‍රතිචාර
+"Hey, {0}","ආයුබෝවන්, {0}"
+Continue Learning,ඉගෙනීම දිගටම කරගෙන යන්න
+Start Learning,ඉගෙනීම අරඹන්න
+Resume where you left off,නතර කළ තැනින් දිගටම යන්න
+Course progress,පාඨමාලා ප්‍රගතිය
+{0}% completed,{0}% සම්පූර්ණයි
+{0} of {1} lessons completed,පාඩම් {1} න් {0} ක් සම්පූර්ණයි
+Upcoming Live Classes,ඉදිරි සජීවී පන්ති
+Upcoming Evaluations,ඉදිරි ඇගයීම්
+Join,එක්වන්න
+Join Call,ඇමතුමට එක්වන්න
+This class has ended,මෙම පන්තිය අවසන්
+Ended,අවසන්
+Classes,පන්ති
+live class,සජීවී පන්තිය
+live classes,සජීවී පන්ති
+You have {0} upcoming {1}.,ඔබට ඉදිරි {1} {0} ක් ඇත.
+You have {0} {1} scheduled.,ඔබට {1} {0} ක් සැලසුම් කර ඇත.
+You have {0} upcoming {1} and {2} {3} scheduled.,ඔබට ඉදිරි {1} {0} ක් සහ {3} {2} ක් ඇත.
+evaluation,ඇගයීම
+evaluations,ඇගයීම්
+Current Streak,වත්මන් අඛණ්ඩතාව
+Longest Streak,දිගම අඛණ්ඩතාව
+Learning Consistency,ඉගෙනීමේ අඛණ්ඩතාව
+{0} day streak,දින {0} ක අඛණ්ඩතාව
+{0} days,දින {0}
+View learning streak: {0} days,ඉගෙනීමේ අඛණ්ඩතාව: දින {0}
+"Keep going, you are on a","දිගටම කරගෙන යන්න, ඔබ සිටින්නේ"
+"You rock, you are on a","නියමයි, ඔබ සිටින්නේ"
+"You can do better, you are on a","ඔබට තවත් හොඳින් කළ හැක, ඔබ සිටින්නේ"
+"Your learning streak counts the number of days in a row you’ve kept up your learning, whether it’s a lesson, quiz, or assignment. Don’t worry, weekends don’t break your streak.","ඔබේ අඛණ්ඩතාව යනු පාඩමක්, ප්‍රශ්නාවලියක් හෝ පැවරුමක් ලෙස නොකඩවා ඉගෙනගත් දින ගණනයි. සති අන්ත නිසා එය කැඩෙන්නේ නැත."
+Manage your courses and batches at a glance,ඔබේ පාඨමාලා සහ පන්ති එක බැල්මෙන් කළමනාකරණය කරන්න
+Our Popular Courses,ජනප්‍රිය පාඨමාලා
+Our Upcoming Batches,අපගේ ඉදිරි පන්ති
+Course content,පාඨමාලා අන්තර්ගතය
+Course content coming soon!,පාඨමාලා අන්තර්ගතය ඉක්මනින්!
+About this course,මෙම පාඨමාලාව ගැන
+This course includes:,මෙම පාඨමාලාවේ ඇතුළත්:
+Chapters,පරිච්ඡේද
+Lessons,පාඩම්
+{0} lessons,පාඩම් {0}
+1 lesson,පාඩම් 1
+{0} sections,කොටස් {0}
+1 section,කොටස් 1
+{0} students,සිසුන් {0}
+{0} enrolled,{0} ලියාපදිංචි
+Enrolled Students,ලියාපදිංචි සිසුන්
+Average Rating,සාමාන්‍ය ශ්‍රේණිගත කිරීම
+Rated {0} out of 5,5 න් {0} ශ්‍රේණිගත
+Enroll,ලියාපදිංචි වන්න
+Enroll Now,දැන් ලියාපදිංචි වන්න
+Buy this course,මෙම පාඨමාලාව මිලදී ගන්න
+You have been enrolled in this course,ඔබ මෙම පාඨමාලාවට ලියාපදිංචි කළා
+You need to login first to enroll for this course,ලියාපදිංචි වීමට මුලින් ඇතුළු වන්න
+Log in or sign up to enroll and keep track of your progress.,ලියාපදිංචි වී ප්‍රගතිය බලාගැනීමට ඇතුළු වන්න හෝ ගිණුමක් සාදන්න.
+Contact the Administrator to enroll for this course,මෙම පාඨමාලාවට ලියාපදිංචි වීමට පරිපාලක අමතන්න
+Contact the Administrator to enroll for this course.,මෙම පාඨමාලාවට ලියාපදිංචි වීමට පරිපාලක අමතන්න.
+On demand course video,ඕනෑම වේලාවක බැලිය හැකි වීඩියෝ
+Introduction,හැඳින්වීම
+Instructor Notes,ගුරු සටහන්
+Next lesson,ඊළඟ පාඩම
+Previous lesson,පෙර පාඩම
+This lesson is locked,මෙම පාඩම අගුළු දමා ඇත
+This lesson could not be displayed,මෙම පාඩම පෙන්විය නොහැකි විය
+This lesson is not available for preview. Please enroll in the course to access it.,මෙම පාඩම පෙරදසුනට නැත. බැලීමට පාඨමාලාවට ලියාපදිංචි වන්න.
+Discussions,සාකච්ඡා
+Toggle discussions,සාකච්ඡා පෙන්වන්න/සඟවන්න
+Ask a question to get help from the community.,උදව් ලබාගැනීමට ප්‍රශ්නයක් අසන්න.
+Community,ප්‍රජාව
+Zen Mode,අවධාන ප්‍රකාරය
+Resume Video,වීඩියෝව දිගටම
+Complete the quiz to continue the video.,වීඩියෝව දිගටම බැලීමට ප්‍රශ්නාවලිය සම්පූර්ණ කරන්න.
+Video failed to load. This lesson will still be marked complete after you spend some time on it.,වීඩියෝව පූරණය නොවීය. ටික වේලාවක් ගත කළ පසු පාඩම සම්පූර්ණ ලෙස සලකුණු වේ.
+Announcements,නිවේදන
+Make Announcement,නිවේදනයක් කරන්න
+Student View,ශිෂ්‍ය දසුන
+Mark all as read,සියල්ල කියවූ ලෙස සලකුණු කරන්න
+Unread,නොකියවූ
+Read,කියවූ
+No unread notifications,නොකියවූ දැනුම්දීම් නැත
+No read notifications,කියවූ දැනුම්දීම් නැත
+Notifications you have read will appear here.,ඔබ කියවූ දැනුම්දීම් මෙහි පෙන්වයි.
+You're all caught up! Check back later for updates.,සියල්ල කියවා අවසන්! පසුව නැවත බලන්න.
+Quiz,ප්‍රශ්නාවලිය
+Start Quiz,ප්‍රශ්නාවලිය අරඹන්න
+Question,ප්‍රශ්නය
+Questions,ප්‍රශ්න
+question,ප්‍රශ්නය
+questions,ප්‍රශ්න
+Question {0} of {1},ප්‍රශ්න {1} න් {0}
+Marks,ලකුණු
+mark,ලකුණ
+marks,ලකුණු
+1 mark,ලකුණු 1
+{0} marks,ලකුණු {0}
+{0} of {1} marks,ලකුණු {1} න් {0}
+Choose one answer,එක් පිළිතුරක් තෝරන්න
+Choose all answers that apply,අදාළ සියලු පිළිතුරු තෝරන්න
+Please select an option,විකල්පයක් තෝරන්න
+Type your answer,ඔබේ පිළිතුර ලියන්න
+Check,පරීක්ෂා කරන්න
+Correct,නිවැරදියි
+Incorrect,වැරදියි
+Correct answer,නිවැරදි පිළිතුර
+"Your answer, correct","ඔබේ පිළිතුර, නිවැරදියි"
+"Your answer, incorrect","ඔබේ පිළිතුර, වැරදියි"
+Passed,සමත්
+Failed,අසමත්
+Quiz result,ප්‍රශ්නාවලි ප්‍රතිඵලය
+Quiz progress,ප්‍රශ්නාවලි ප්‍රගතිය
+{0} correct,{0} නිවැරදියි
+{0} wrong,{0} වැරදියි
+{0} attempted,{0} උත්සාහ කළා
+{0} unattempted,{0} උත්සාහ නොකළා
+{0} not answered,{0} පිළිතුරු නොදුන්නා
+Mark for review,නැවත බැලීමට සලකුණු කරන්න
+Questions marked for review,නැවත බැලීමට සලකුණු කළ ප්‍රශ්න
+Question navigation,ප්‍රශ්න සංචාලනය
+"Question {0}, answered","ප්‍රශ්නය {0}, පිළිතුරු දුන්නා"
+"Question {0}, not answered","ප්‍රශ්නය {0}, පිළිතුරු නොදුන්නා"
+Are you sure you want to submit the quiz?,ප්‍රශ්නාවලිය ඉදිරිපත් කිරීමට ඔබට විශ්වාසද?
+All questions have been attempted.,සියලු ප්‍රශ්නවලට පිළිතුරු දී ඇත.
+You have {0} unattempted {1}. They will be marked incorrect if you submit.,ඔබට උත්සාහ නොකළ {1} {0} ක් ඇත. ඉදිරිපත් කළොත් ඒවා වැරදි ලෙස සලකනු ලැබේ.
+Answer all questions before you submit. You can navigate freely between them.,ඉදිරිපත් කිරීමට පෙර සියලු ප්‍රශ්නවලට පිළිතුරු දෙන්න. ප්‍රශ්න අතර නිදහසේ යා හැක.
+"Use ""Mark for Review"" to flag questions you want to revisit before submitting.","ඉදිරිපත් කිරීමට පෙර නැවත බැලීමට අවශ්‍ය ප්‍රශ්න ""නැවත බැලීමට සලකුණු කරන්න"" මගින් සලකුණු කරන්න."
+The timer starts as soon as you begin.,ඔබ අරඹන විගසම කාල ගණනය ආරම්භ වේ.
+The quiz will be submitted automatically when the timer runs out.,කාලය අවසන් වූ විට ප්‍රශ්නාවලිය ස්වයංක්‍රීයව ඉදිරිපත් වේ.
+"After {0} {1}, the quiz will be automatically submitted.",{0} {1} කට පසු ප්‍රශ්නාවලිය ස්වයංක්‍රීයව ඉදිරිපත් වේ.
+Submitted automatically when the time ran out.,කාලය අවසන් වූ නිසා ස්වයංක්‍රීයව ඉදිරිපත් විය.
+No attempts left.,තවත් උත්සාහ නැත.
+attempt,උත්සාහය
+attempts,උත්සාහ
+You've used all {0} {1} for this quiz. Reach out to your instructor if you need to try again.,ඔබ මෙම ප්‍රශ්නාවලියේ {1} {0} ම භාවිත කර ඇත. නැවත උත්සාහ කිරීමට ඔබේ ගුරුවරයා අමතන්න.
+This quiz has no questions available yet.,මෙම ප්‍රශ්නාවලියේ තවම ප්‍රශ්න නැත.
+This quiz couldn't load,ප්‍රශ්නාවලිය පූරණය නොවීය
+You don't have access to this quiz,මෙම ප්‍රශ්නාවලියට ඔබට ප්‍රවේශය නැත
+Please login to access the quiz.,ප්‍රශ්නාවලියට ඇතුළු වන්න.
+This quiz opens on {0}.,මෙම ප්‍රශ්නාවලිය {0} දින විවෘත වේ.
+The schedule for this quiz has ended.,මෙම ප්‍රශ්නාවලියේ කාලසටහන අවසන්.
+Before you start,ආරම්භ කිරීමට පෙර
+Your past attempts didn't load. Try again to start the quiz.,ඔබේ පෙර උත්සාහයන් පූරණය නොවීය. නැවත උත්සාහ කරන්න.
+"Your submission has been successfully saved. The instructor will review and grade it shortly, and you'll be notified of your final result.",ඔබේ පිළිතුරු සුරැකුණා. ගුරුවරයා ඒවා ඇගයූ පසු අවසන් ප්‍රතිඵලය ඔබට දැනුම් දෙනු ඇත.
+Leave the quiz?,ප්‍රශ්නාවලියෙන් ඉවත් වෙනවාද?
+Leave and submit,ඉදිරිපත් කර ඉවත් වන්න
+Stay,රැඳී සිටින්න
+Submit and leave,ඉදිරිපත් කර ඉවත් වන්න
+Submit and leave quiz?,ඉදිරිපත් කර ඉවත් වෙනවාද?
+Your current answers will be submitted and this attempt will end. You cannot undo this.,ඔබේ වත්මන් පිළිතුරු ඉදිරිපත් වී මෙම උත්සාහය අවසන් වේ. මෙය අහෝසි කළ නොහැක.
+Closing or refreshing the page will submit your quiz automatically.,පිටුව වැසීම හෝ නැවුම් කිරීම ප්‍රශ්නාවලිය ස්වයංක්‍රීයව ඉදිරිපත් කරයි.
+"Closing, refreshing or leaving this page will submit your quiz automatically.","පිටුව වැසීම, නැවුම් කිරීම හෝ ඉවත් වීම ප්‍රශ්නාවලිය ස්වයංක්‍රීයව ඉදිරිපත් කරයි."
+Wrong answers deduct {0} {1}.,වැරදි පිළිතුරු සඳහා {1} {0} ක් අඩු වේ.
+Explanation,පැහැදිලි කිරීම
+Score out of,ලකුණු (උපරිම)
+of,න්
+to,දක්වා
+You,ඔබ
+Test Quiz,ප්‍රශ්නාවලිය පරීක්ෂා කරන්න
+No Quiz submissions found,ප්‍රශ්නාවලි ඉදිරිපත් කිරීම් හමු නොවීය
+New Course,නව පාඨමාලාව
+New Batch,නව පන්තිය
+Create a course,පාඨමාලාවක් සාදන්න
+Create a batch,පන්තියක් සාදන්න
+Create a live class,සජීවී පන්තියක් සාදන්න
+Create your first course,ඔබේ පළමු පාඨමාලාව සාදන්න
+Create your first batch,ඔබේ පළමු පන්තිය සාදන්න
+Courses Created,සෑදූ පාඨමාලා
+Import,ආයාත කරන්න
+Publish,ප්‍රකාශ කරන්න
+Unpublish,ප්‍රකාශනය ඉවත් කරන්න
+Publish course,පාඨමාලාව ප්‍රකාශ කරන්න
+Unpublish course,පාඨමාලාවේ ප්‍රකාශනය ඉවත් කරන්න
+Publish batch,පන්තිය ප්‍රකාශ කරන්න
+Unpublish batch,පන්තියේ ප්‍රකාශනය ඉවත් කරන්න
+Course published,පාඨමාලාව ප්‍රකාශ කළා
+Course unpublished,පාඨමාලාවේ ප්‍රකාශනය ඉවත් කළා
+Batch published,පන්තිය ප්‍රකාශ කළා
+Batch unpublished,පන්තියේ ප්‍රකාශනය ඉවත් කළා
+Delete batch,පන්තිය මකන්න
+Course options,පාඨමාලා විකල්ප
+Batch options,පන්ති විකල්ප
+Course editor,පාඨමාලා සංස්කාරකය
+Editor,සංස්කාරකය
+Add a chapter,පරිච්ඡේදයක් එක් කරන්න
+Add a lesson,පාඩමක් එක් කරන්න
+Add your first lesson,ඔබේ පළමු පාඩම එක් කරන්න
+Delete this chapter?,මෙම පරිච්ඡේදය මකන්නද?
+Delete this lesson?,මෙම පාඩම මකන්නද?
+Chapter deleted successfully,පරිච්ඡේදය මැකුවා
+Lesson deleted successfully,පාඩම මැකුවා
+Chapter moved successfully,පරිච්ඡේදය ගෙනගියා
+Lesson moved successfully,පාඩම ගෙනගියා
+Chapter renamed successfully,පරිච්ඡේදයේ නම වෙනස් කළා
+Schedule,කාලසටහන
+Slots,කාල පරාස
+Roles,භූමිකා
+Instructor,ගුරුවරයා
+Skip to main content,ප්‍රධාන අන්තර්ගතයට යන්න
+Jump to,වෙත යන්න
+to navigate,යාමට
+to select,තේරීමට
+to close,වැසීමට
+Command palette,විධාන පුවරුව
+This site is being updated. You will not be able to make any changes. Full access will be restored shortly.,අඩවිය යාවත්කාලීන වෙමින් පවතී. දැනට වෙනස්කම් කළ නොහැක. ඉක්මනින් සම්පූර්ණ ප්‍රවේශය ලැබේ.
