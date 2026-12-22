@@ -12,14 +12,16 @@
 
 	/* ---- Pages nobody (or no student) may open: send them to the courses list. */
 
-	// Certifications are not used in this LMS, for anyone.
+	// Certifications, jobs and programming exercises are not used in this LMS, for anyone.
 	var BLOCKED_FOR_ALL = [
 		/^\/[^/]+\/certified-participants(\/|$)/,
 		/^\/[^/]+\/courses\/[^/]+\/certification(\/|$)/,
 		/^\/[^/]+\/batches\/[^/]+\/certificates(\/|$)/,
 		/^\/[^/]+\/user\/[^/]+\/certificates(\/|$)/,
+		/^\/[^/]+\/job-openings?(\/|$)/,
+		/^\/[^/]+\/programming-exercises?(\/|-submission\/|$)/,
 	]
-	var BLOCKED_FOR_STUDENTS = [/^\/[^/]+\/(statistics|job-openings?)(\/|$)/]
+	var BLOCKED_FOR_STUDENTS = [/^\/[^/]+\/statistics(\/|$)/]
 	var blocked = BLOCKED_FOR_ALL.concat(cfg.student ? BLOCKED_FOR_STUDENTS : [])
 
 	function guard() {
@@ -59,18 +61,24 @@
 		RENAME['Enrolled Batches'] = 'My Batches'
 	}
 
-	// Checkboxes and toggles about certificates: the whole control is hidden.
-	var HIDE_CHECKBOX = {
+	// Form controls about unused features (certificates, programming exercises):
+	// the whole control, label included, is hidden. Matched on the exact label text.
+	var HIDE_CONTROL = {
 		Certification: 1,
 		'Certification available': 1,
 		'Completion certificate': 1,
 		'Paid certificate': 1,
+		'Certificate Email Template': 1,
+		'Programming exercises': 1,
 	}
+	var CONTROL = 'input, select, textarea, button[role="combobox"], [role="switch"], [contenteditable="true"]'
 
-	function hideCheckbox(textNode) {
+	function hideControl(textNode) {
 		var el = textNode.parentElement
 		while (el && el !== document.body) {
-			if (el.querySelector && el.querySelector('input[type="checkbox"]')) {
+			if (el.querySelector && el.querySelector(CONTROL)) {
+				// Never hide a container that holds other fields too (a whole settings section).
+				if (el.querySelectorAll('label').length > 1 || el.querySelectorAll(CONTROL).length > 3) return
 				// Hide the tooltip wrapper of a filter toggle too, if there is one.
 				var outer = el.parentElement
 				if (outer && outer.children.length === 1) el = outer
@@ -90,9 +98,9 @@
 			var text = t.nodeValue.trim()
 			if (!text) continue
 			if (RENAME[text]) t.nodeValue = t.nodeValue.replace(text, RENAME[text])
-			else if (HIDE_CHECKBOX[text]) hide.push(t)
+			else if (HIDE_CONTROL[text]) hide.push(t)
 		}
-		hide.forEach(hideCheckbox)
+		hide.forEach(hideControl)
 	}
 
 	new MutationObserver(function (records) {
