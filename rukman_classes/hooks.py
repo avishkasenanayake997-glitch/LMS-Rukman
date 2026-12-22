@@ -311,6 +311,8 @@ override_whitelisted_methods = {
 	"lms.lms.api.get_certification_categories": "rukman_classes.access.get_certification_categories",
 	"lms.lms.api.get_job_opportunities": "rukman_classes.access.get_job_opportunities",
 	"lms.lms.api.get_job_opportunities_count": "rukman_classes.access.get_job_opportunities_count",
+	"lms.lms.api.get_job_details": "rukman_classes.access.get_job_details",
+	"lms.lms.api.send_job_application_email": "rukman_classes.access.send_job_application_email",
 	"lms.lms.api.get_chart_details": "rukman_classes.access.get_chart_details",
 	"lms.lms.utils.get_chart_data": "rukman_classes.access.get_chart_data",
 	"lms.lms.utils.get_course_completion_data": "rukman_classes.access.get_course_completion_data",
@@ -325,3 +327,13 @@ doc_events = {
 # Student sign up (signup.py, www/login.html): our form replaces Frappe's email-only one.
 signup_form_template = "rukman_classes/templates/signup.html"
 override_whitelisted_methods["frappe.core.doctype.user.user.sign_up"] = "rukman_classes.signup.block_frappe_sign_up"
+
+# Jobs and programming exercises are not used: nobody may read or write them (access.py).
+has_permission = {
+	doctype: "rukman_classes.access.deny_unused"
+	for doctype in ("Job Opportunity", "LMS Job Application", "LMS Programming Exercise", "LMS Programming Exercise Submission")
+}
+permission_query_conditions = {
+	doctype: "rukman_classes.access.deny_unused_query"
+	for doctype in ("Job Opportunity", "LMS Job Application", "LMS Programming Exercise", "LMS Programming Exercise Submission")
+}

@@ -51,6 +51,24 @@ STUDENT_DETAILS = {
 }
 STUDENT_IMG = "/assets/rukman_classes/img/demo/students"
 
+# Staff Profile details. Rukman's WhatsApp is the public class number from the posters;
+# everything else is made up.
+STAFF_DETAILS = {
+	"rukman@example.com": ("නීතිඥ · ප්‍රධාන කථිකාචාර්ය සහ පන්ති අධිපති", "0716222154", "0716222154",
+		"rukman@example.com", "197812345678", "අංක 45, නීතිඥ මාවත, කොළඹ 12"),
+	"sujeewa@example.com": ("කථිකාචාර්ය · සාමාන්‍ය දැනීම", "0712233441", "0712233441",
+		"sujeewa@example.com", "198223456789", "අංක 7, ලේක් පාර, කුරුණෑගල"),
+	"wijayanga@example.com": ("කථිකාචාර්ය · අවබෝධය සහ භාෂා හැකියාව", "0773344552", "0773344552",
+		"wijayanga@example.com", "856789012V", "අංක 102, කැන්ඩි පාර, කඩවත"),
+	"ariyapala@example.com": ("කථිකාචාර්ය · සාමාන්‍ය දැනීම (අධ්‍යාපනය)", "0704455663", None,
+		"ariyapala@example.com", "197034567890", "අංක 15, පාසල් මාවත, ගම්පහ"),
+	"chaminda@example.com": ("කථිකාචාර්ය · ශ්‍රී ලංකා පරිපාලන සේවය", "0765566774", "0765566774",
+		"chaminda@example.com", "198845678901", "අංක 33, නව නගරය, අනුරාධපුරය"),
+	"Administrator": ("පද්ධති පරිපාලක · Rukman Classes LMS", "0716222155", "0716222154",
+		"admin@example.com", None, "Rukman Classes කාර්යාලය, කොළඹ 12"),
+}
+STAFF_IMG = "/assets/rukman_classes/img/demo/staff"
+
 
 # ---------------------------------------------------------------------------
 # Lesson content helpers (Editor.js format used by Frappe Learning)
@@ -262,6 +280,8 @@ def setup():
 	add_notifications(studs["kasun"], lect["rukman"], batches)
 	for key, email in studs.items():
 		ensure_student_profile(key, email)
+	for user in STAFF_DETAILS:
+		ensure_staff_profile(user)
 	hide_sample_content()
 	frappe.db.set_single_value("Website Settings", "app_name", "Rukman Classes")
 	frappe.db.commit()
@@ -319,6 +339,28 @@ def ensure_student_profile(key, email):
 	profile.approved_on = profile.approved_on or frappe.utils.now_datetime()
 	profile.save()
 	profile.db_set("owner", email, update_modified=False)
+
+
+def ensure_staff_profile(user):
+	designation, mobile, whatsapp, email, nic, address = STAFF_DETAILS[user]
+	if user == "Administrator" and not frappe.db.get_value("User", user, "user_image"):
+		frappe.db.set_value("User", user, "user_image", f"{STAFF_IMG}/admin.webp")
+	# The mobile number is also a way to sign in; skip it if someone else already uses it.
+	if not frappe.db.exists("User", {"mobile_no": mobile, "name": ("!=", user)}):
+		frappe.db.set_value("User", user, "mobile_no", mobile)
+	name = frappe.db.get_value("Staff Profile", {"user": user})
+	profile = frappe.get_doc("Staff Profile", name) if name else frappe.new_doc("Staff Profile")
+	profile.update({
+		"user": user,
+		"designation": designation,
+		"mobile_no": mobile,
+		"whatsapp_no": whatsapp,
+		"email": email,
+		"nic": nic,
+		"address": address,
+		"show_contact_to_students": 1,
+	})
+	profile.save()
 
 
 def ensure_quiz(key, title, questions):

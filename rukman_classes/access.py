@@ -3,7 +3,8 @@
 Wired in through `override_whitelisted_methods` in hooks.py:
 - Certifications are not used in this LMS: hidden and closed for everyone,
   and switched off on every course and batch.
-- Jobs and Statistics are hidden and closed for students.
+- Jobs and Programming Exercises are not used either: hidden and closed for everyone.
+- Statistics is hidden and closed for students.
 - Course and batch lists show students only what they are enrolled in.
 
 Staff (Moderator, Course Creator, Batch Evaluator, System Manager) and guests
@@ -15,8 +16,15 @@ from lms.lms import api as lms_api
 from lms.lms import utils as lms_utils
 
 STAFF_ROLES = {"Moderator", "Course Creator", "Batch Evaluator", "System Manager"}
-HIDDEN_FOR_ALL = ("certifications",)
-HIDDEN_FOR_STUDENTS = ("jobs", "statistics")
+HIDDEN_FOR_ALL = ("certifications", "jobs", "programming_exercises")
+HIDDEN_FOR_STUDENTS = ("statistics",)
+# Doctypes of features this LMS does not use: no one reads or writes them.
+UNUSED_DOCTYPES = (
+	"Job Opportunity",
+	"LMS Job Application",
+	"LMS Programming Exercise",
+	"LMS Programming Exercise Submission",
+)
 
 
 def is_student() -> bool:
@@ -140,6 +148,22 @@ def _closed(original):
 get_certified_participants = _closed(lms_api.get_certified_participants)
 get_certification_categories = _closed(lms_api.get_certification_categories)
 
+# Jobs: closed for everyone.
+get_job_opportunities = _closed(lms_api.get_job_opportunities)
+get_job_opportunities_count = _closed(lms_api.get_job_opportunities_count)
+get_job_details = _closed(lms_api.get_job_details)
+send_job_application_email = _closed(lms_api.send_job_application_email)
+
+
+def deny_unused(doc=None, ptype=None, user=None, debug=False):
+	"""has_permission hook for UNUSED_DOCTYPES (jobs, programming exercises)."""
+	return False
+
+
+def deny_unused_query(user=None, doctype=None):
+	"""permission_query_conditions hook for UNUSED_DOCTYPES: lists come back empty."""
+	return "1=0"
+
 
 def no_certification(doc, method=None):
 	"""doc_events validate hook: certificates stay off on courses and batches."""
@@ -158,7 +182,7 @@ def switch_off_certification():
 	frappe.db.commit()
 
 
-# Jobs, statistics: closed for students ---------------------------------------
+# Statistics: closed for students ---------------------------------------------
 
 
 def _staff_only(original):
@@ -172,8 +196,6 @@ def _staff_only(original):
 	return frappe.whitelist(allow_guest=True)(wrapper)
 
 
-get_job_opportunities = _staff_only(lms_api.get_job_opportunities)
-get_job_opportunities_count = _staff_only(lms_api.get_job_opportunities_count)
 get_chart_details = _staff_only(lms_api.get_chart_details)
 get_chart_data = _staff_only(lms_utils.get_chart_data)
 get_course_completion_data = _staff_only(lms_utils.get_course_completion_data)
