@@ -97,3 +97,100 @@ html, body, button, input, select, textarea {
 @media (prefers-reduced-motion: reduce) {
 	* { transition: none !important; animation: none !important; }
 }
+
+/* ---------- Profile page: student details card (drawn by js/lms_tweaks.js) ---------- */
+#rk-profile-card {
+	--rk-accent: #800020;
+	--rk-accent-soft: rgba(128, 0, 32, 0.08);
+	margin-top: 28px;
+	border: 1px solid var(--outline-gray-2, #e5e0db);
+	border-radius: 18px;
+	background: var(--surface-base, #fff);
+	overflow: hidden;
+	box-shadow: 0 1px 2px rgba(41, 37, 42, 0.04), 0 8px 24px rgba(41, 37, 42, 0.05);
+	animation: rk-rise 0.35s ease-out;
+}
+[data-theme="dark"] #rk-profile-card { --rk-accent: #ffd700; --rk-accent-soft: rgba(255, 215, 0, 0.1); }
+@keyframes rk-rise { from { opacity: 0; transform: translateY(6px); } }
+#rk-profile-card svg { width: 16px; height: 16px; flex: none; }
+#rk-profile-card a { color: var(--ink-blue-link, #1746a2); text-decoration: none; }
+#rk-profile-card a:hover { text-decoration: underline; }
+.rk-muted { color: var(--ink-gray-5, #77727a); font-weight: 400; }
+
+.rk-phead {
+	display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+	padding: 18px 20px;
+	background: linear-gradient(120deg, #800020, #570019 60%, #3a0611);
+	color: #fff;
+}
+.rk-phead h2 { margin: 0; font-size: 18px; font-weight: 700; color: #fff; }
+.rk-phead p { margin: 6px 0 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.rk-pid { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: rgba(255, 255, 255, 0.14); letter-spacing: 0.03em; }
+.rk-pstatus { font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 999px; }
+.rk-pstatus.rk-ok { background: #d9f7e3; color: #11663a; }
+.rk-pstatus.rk-wait { background: #fff1c2; color: #7a5600; }
+.rk-pstatus.rk-no { background: #ffe0dc; color: #9b1c12; }
+.rk-pedit {
+	display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 10px;
+	border: 1px solid rgba(255, 215, 0, 0.6); background: rgba(255, 215, 0, 0.12); color: #ffd700;
+	font-weight: 600; font-size: 14px; cursor: pointer; transition: background 0.2s;
+}
+.rk-pedit:hover { background: rgba(255, 215, 0, 0.24); }
+
+.rk-pstats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: 1px solid var(--outline-gray-1, #efeae6); }
+.rk-pstats div { padding: 14px 20px; display: flex; flex-direction: column; gap: 2px; }
+.rk-pstats div + div { border-left: 1px solid var(--outline-gray-1, #efeae6); }
+.rk-pstats b { font-size: 18px; font-weight: 700; color: var(--ink-gray-9, #29252a); }
+.rk-pstats span { font-size: 12px; color: var(--ink-gray-5, #77727a); }
+
+.rk-pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 24px; margin: 0; padding: 16px 20px 8px; }
+.rk-pitem { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; min-width: 0; }
+.rk-pitem > div { min-width: 0; }
+.rk-pwide { grid-column: 1 / -1; }
+.rk-pico { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; flex: none; background: var(--rk-accent-soft); color: var(--rk-accent); }
+.rk-pitem dt { font-size: 12px; color: var(--ink-gray-5, #77727a); margin: 0 0 2px; }
+.rk-pitem dd { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink-gray-9, #29252a); overflow-wrap: anywhere; }
+
+.rk-pbatches { padding: 6px 20px 18px; }
+.rk-pbatches h3 { display: flex; align-items: center; gap: 8px; margin: 6px 0 10px; font-size: 14px; font-weight: 700; color: var(--ink-gray-8, #3a353b); }
+.rk-pbatches h3 svg { color: var(--rk-accent); }
+.rk-pbatches > div { display: flex; flex-wrap: wrap; gap: 8px; }
+#rk-profile-card .rk-chip {
+	display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px;
+	border: 1px solid var(--outline-gray-2, #e5e0db); background: var(--surface-gray-1, #f8f7f5);
+	color: var(--ink-gray-8, #3a353b); font-size: 13px; font-weight: 500;
+}
+#rk-profile-card .rk-chip:hover { border-color: var(--rk-accent); text-decoration: none; }
+.rk-chip b { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #800020; color: #ffd700; }
+
+.rk-pnote { display: flex; align-items: center; gap: 8px; margin: 0; padding: 12px 20px; font-size: 13px; color: var(--ink-gray-5, #77727a); background: var(--surface-gray-1, #f8f7f5); border-top: 1px solid var(--outline-gray-1, #efeae6); }
+
+/* Edit dialog */
+.rk-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px; background: rgba(20, 4, 10, 0.55); animation: rk-fade 0.2s; }
+@keyframes rk-fade { from { opacity: 0; } }
+.rk-modal-box { width: 100%; max-width: 440px; display: flex; flex-direction: column; gap: 14px; padding: 22px; border-radius: 18px; background: var(--surface-base, #fff); color: var(--ink-gray-9, #29252a); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3); animation: rk-rise 0.25s ease-out; }
+.rk-modal-box h3 { margin: 0 0 4px; font-size: 18px; font-weight: 700; }
+.rk-modal-box label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink-gray-6, #5f5a60); }
+.rk-modal-box input, .rk-modal-box textarea { font: inherit; font-size: 15px; font-weight: 400; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--outline-gray-3, #d6cfc9); background: var(--surface-gray-1, #f8f7f5); color: var(--ink-gray-9, #29252a); resize: vertical; }
+.rk-modal-box input:focus, .rk-modal-box textarea:focus { outline: none; border-color: var(--rk-maroon, #800020); box-shadow: 0 0 0 3px rgba(128, 0, 32, 0.12); }
+.rk-modal-box small { color: #c0392b; font-weight: 500; min-height: 0; }
+.rk-modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.rk-btn-ghost, .rk-btn-solid { font: inherit; font-size: 14px; font-weight: 600; padding: 9px 16px; border-radius: 10px; cursor: pointer; border: 1px solid var(--outline-gray-3, #d6cfc9); background: transparent; color: var(--ink-gray-8, #3a353b); }
+.rk-btn-solid { background: #800020; border-color: #800020; color: #fff; }
+.rk-btn-solid:disabled { opacity: 0.6; }
+
+@media (max-width: 640px) {
+	.rk-pgrid { grid-template-columns: 1fr; }
+	.rk-pstats div { padding: 12px; }
+	.rk-pstats b { font-size: 15px; }
+	.rk-pedit span { display: none; }
+}
+
+
+/* Profile cover without a chosen image: brand gradient instead of plain grey. */
+.group.relative.h-\[130px\] > .bg-surface-gray-2.h-\[130px\] {
+	background:
+		radial-gradient(420px circle at 85% 20%, rgba(242, 140, 40, 0.45), transparent 60%),
+		radial-gradient(360px circle at 10% 110%, rgba(23, 70, 162, 0.55), transparent 60%),
+		linear-gradient(120deg, #800020, #570019 70%, #3a0611);
+}

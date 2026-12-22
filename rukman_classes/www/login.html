@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600;700;800;900&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/rukman_classes/css/login.css">
+<link rel="stylesheet" href="/assets/rukman_classes/css/login.css?v={{ rk_css_version }}">
 {% endblock %}
 
 {% block page_content %}
@@ -54,7 +54,8 @@
 	head("for-login-with-email-link", "ඊමේල් සබැඳියෙන් ඇතුළු වන්න", "ඔබේ ඊමේල් ලිපිනයට ඇතුළු වීමේ සබැඳියක් එවන්නම්.");
 	head("for-forgot", "මුරපදය අමතකද?", "ඔබේ ඊමේල් ලිපිනය දෙන්න. මුරපදය වෙනස් කරන සබැඳියක් එවන්නම්.");
 	head("for-signup", "ලියාපදිංචි වන්න", "ඔබේ ගිණුම සාදන්න.");
-	set('label[for="login_email"]', "ඊමේල් / පරිශීලක නාමය");
+	set('label[for="login_email"]', "පරිශීලක නාමය / ජංගම අංකය / ඊමේල්");
+	document.querySelectorAll("#login_email").forEach((el) => (el.placeholder = "07X XXX XXXX හෝ ඊමේල්"));
 	set('label[for="login_password"]', "මුරපදය");
 	set('label[for="forgot_email"], label[for="login_with_email_link_email"]', "ඊමේල්");
 	set('a[href="#forgot"]', "මුරපදය අමතකද?");
@@ -65,6 +66,170 @@
 	set('.sign-up-message a[href="#login"]', "← ආපසු ඇතුළු වීමට");
 	set(".for-login .sign-up-message, .for-email-login .sign-up-message, .for-login-with-email-link .sign-up-message",
 		'ගිණුමක් නැද්ද? <a href="#signup">ලියාපදිංචි වන්න</a>', true);
+})();
+
+// Mobile numbers are stored as 0XXXXXXXXX: accept "077 123 4567" or "+94771234567" at sign in too.
+document.addEventListener("submit", (event) => {
+	const input = event.target.querySelector && event.target.querySelector("#login_email");
+	if (!input) return;
+	let d = input.value.replace(/[\s\-()]/g, "");
+	if (d.startsWith("+94")) d = "0" + d.slice(3);
+	else if (d.startsWith("94") && d.length === 11) d = "0" + d.slice(2);
+	if (/^0[1-9]\d{8}$/.test(d)) input.value = d;
+}, true);
+
+// Sinhala login errors. A disabled account here is almost always a sign-up waiting for approval.
+frappe.ready(() => {
+	if (!window.login || !login.set_invalid) return;
+	const original = login.set_invalid;
+	login.set_invalid = function (message) {
+		const text = String(message || "");
+		if (/disabled/i.test(text)) {
+			message = "ඔබගේ ගිණුම තවම අනුමත කර නැත. පරිපාලක අනුමත කළ පසු ඇතුළු විය හැක.";
+		} else if (/invalid/i.test(text)) {
+			message = "පරිශීලක නාමය හෝ මුරපදය වැරදියි.";
+		}
+		return original.call(this, message);
+	};
+});
+
+// Student sign up (template: rukman_classes/templates/signup.html, server: rukman_classes.signup.sign_up).
+(function () {
+	const form = document.querySelector("form.rk-signup");
+	if (!form) return;
+	const $ = (id) => document.getElementById(id);
+	const btn = form.querySelector(".rk-btn-signup");
+	const banner = form.querySelector(".login-error-banner");
+
+	const fieldError = (name, message) => {
+		const input = form.querySelector(`[name="${name}"]`);
+		const group = input && input.closest(".form-group");
+		if (!group) return;
+		group.classList.toggle("invalid", !!message);
+		group.querySelector(".field-error").textContent = message || "";
+	};
+	const clearErrors = () => {
+		form.querySelectorAll(".form-group").forEach((g) => {
+			g.classList.remove("invalid");
+			g.querySelector(".field-error").textContent = "";
+		});
+		banner && banner.classList.add("hidden");
+	};
+	const showBanner = (message) => {
+		if (!banner) return alert(message);
+		banner.classList.remove("hidden");
+		banner.querySelector(".es-alert__title").textContent = message;
+	};
+
+	// Same checks as the server, so most mistakes show before submitting.
+	const phone = (v) => {
+		let d = (v || "").replace(/[\s\-()]/g, "");
+		if (d.startsWith("+94")) d = "0" + d.slice(3);
+		else if (d.startsWith("94") && d.length === 11) d = "0" + d.slice(2);
+		return /^0[1-9]\d{8}$/.test(d) ? d : null;
+	};
+	const nic = (v) => /^(\d{9}[VvXx]|\d{12})$/.test((v || "").replace(/\s/g, ""));
+	const email = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || "");
+
+	const validate = () => {
+		const v = (id) => ($(id).value || "").trim();
+		const errors = {};
+		if (v("rk_full_name").length < 3) errors.full_name = "සම්පූර්ණ නම ඇතුළත් කරන්න.";
+		if (!nic(v("rk_nic"))) errors.nic = "වලංගු ජා.හැ.අංකයක් දෙන්න (උදා: 199012345678 හෝ 901234567V).";
+		if (v("rk_address").length < 5) errors.address = "ලිපිනය ඇතුළත් කරන්න.";
+		if (!phone(v("rk_mobile_no"))) errors.mobile_no = "වලංගු දුරකථන අංකයක් දෙන්න (උදා: 0771234567).";
+		if (v("rk_whatsapp_no") && !phone(v("rk_whatsapp_no"))) errors.whatsapp_no = "වලංගු WhatsApp අංකයක් දෙන්න.";
+		if (!phone(v("rk_username")) && !email(v("rk_username")))
+			errors.username = "පරිශීලක නාමය ලෙස ජංගම අංකයක් හෝ ඊමේල් ලිපිනයක් දෙන්න.";
+		if ($("rk_password").value.length < 8) errors.password = "මුරපදයට අවම වශයෙන් අකුරු 8ක් තිබිය යුතුය.";
+		else if ($("rk_password").value !== $("rk_confirm_password").value)
+			errors.confirm_password = "මුරපද දෙක සමාන නොවේ.";
+		const file = $("rk_photo").files[0];
+		if (file && !/^image\/(jpeg|png|webp)$/.test(file.type)) errors.photo = "JPG, PNG හෝ WEBP ඡායාරූපයක් තෝරන්න.";
+		else if (file && file.size > 2 * 1024 * 1024) errors.photo = "ඡායාරූපය 2MB ට වඩා කුඩා විය යුතුය.";
+		return errors;
+	};
+
+	// A mobile-number username is usually the mobile number too.
+	$("rk_username").addEventListener("blur", () => {
+		const p = phone($("rk_username").value);
+		if (p && !$("rk_mobile_no").value.trim()) $("rk_mobile_no").value = p;
+	});
+	$("rk_mobile_no").addEventListener("blur", () => {
+		const p = phone($("rk_mobile_no").value);
+		if (p && !$("rk_username").value.trim()) $("rk_username").value = p;
+		if ($("rk_same_whatsapp").checked) $("rk_whatsapp_no").value = $("rk_mobile_no").value;
+	});
+	$("rk_same_whatsapp").addEventListener("change", (e) => {
+		$("rk_whatsapp_no").value = e.target.checked ? $("rk_mobile_no").value : "";
+		$("rk_whatsapp_no").readOnly = e.target.checked;
+	});
+
+	// Photo preview.
+	$("rk_photo").addEventListener("change", () => {
+		const file = $("rk_photo").files[0];
+		const preview = form.querySelector(".rk-photo-preview");
+		preview.style.backgroundImage = file ? `url(${URL.createObjectURL(file)})` : "";
+		preview.classList.toggle("has-photo", !!file);
+		form.querySelector(".rk-photo-text").textContent = file ? file.name : "ඡායාරූපයක් තෝරන්න";
+	});
+
+	// Show / hide password.
+	form.querySelectorAll(".rk-eye").forEach((eye) =>
+		eye.addEventListener("click", () => {
+			const input = $(eye.dataset.for);
+			input.type = input.type === "password" ? "text" : "password";
+		})
+	);
+
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+		clearErrors();
+		const errors = validate();
+		if (Object.keys(errors).length) {
+			Object.entries(errors).forEach(([k, m]) => fieldError(k, m));
+			form.querySelector(".form-group.invalid input, .form-group.invalid textarea")?.focus();
+			return;
+		}
+
+		const label = btn.textContent;
+		btn.disabled = true;
+		btn.textContent = "යවමින්...";
+		try {
+			const body = new FormData(form);
+			const res = await fetch("/api/method/rukman_classes.signup.sign_up", {
+				method: "POST",
+				body,
+				headers: { Accept: "application/json", "X-Frappe-CSRF-Token": window.frappe?.csrf_token || "" },
+			});
+			const data = await res.json().catch(() => ({}));
+			if (res.status === 429) return showBanner("ඉතා වැඩි උත්සාහයන්. ටික වේලාවකින් නැවත උත්සාහ කරන්න.");
+			if (!res.ok) {
+				let msg = "යමක් වැරදී ගියා. නැවත උත්සාහ කරන්න.";
+				try { msg = JSON.parse(JSON.parse(data._server_messages)[0]).message || msg; } catch (e) {}
+				return showBanner(msg);
+			}
+			const result = data.message || {};
+			if (!result.ok) {
+				Object.entries(result.errors || {}).forEach(([k, m]) => fieldError(k, m));
+				form.querySelector(".form-group.invalid input, .form-group.invalid textarea")?.focus();
+				return;
+			}
+			form.reset();
+			form.querySelector(".rk-photo-preview").style.backgroundImage = "";
+			form.querySelector(".rk-photo-preview").classList.remove("has-photo");
+			form.querySelector(".rk-photo-text").textContent = "ඡායාරූපයක් තෝරන්න";
+			form.querySelector(".rk-signup-fields").classList.add("hidden");
+			form.querySelector(".rk-signup-actions").classList.add("hidden");
+			form.querySelector(".rk-signup-done").classList.remove("hidden");
+			form.closest(".login-content")?.scrollIntoView({ behavior: "smooth", block: "start" });
+		} catch (e) {
+			showBanner("සම්බන්ධතාවය අසාර්ථකයි. ඔබේ අන්තර්ජාලය පරීක්ෂා කරන්න.");
+		} finally {
+			btn.disabled = false;
+			btn.textContent = label;
+		}
+	});
 })();
 </script>
 {% endblock %}

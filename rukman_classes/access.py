@@ -1,7 +1,9 @@
 """Student-side access rules for the LMS, applied without touching the LMS app.
 
 Wired in through `override_whitelisted_methods` in hooks.py:
-- Certifications, Jobs and Statistics are hidden and closed for students.
+- Certifications are not used in this LMS: hidden and closed for everyone,
+  and switched off on every course and batch.
+- Jobs and Statistics are hidden and closed for students.
 - Course and batch lists show students only what they are enrolled in.
 
 Staff (Moderator, Course Creator, Batch Evaluator, System Manager) and guests
@@ -13,7 +15,8 @@ from lms.lms import api as lms_api
 from lms.lms import utils as lms_utils
 
 STAFF_ROLES = {"Moderator", "Course Creator", "Batch Evaluator", "System Manager"}
-HIDDEN_FOR_STUDENTS = ("certifications", "jobs", "statistics")
+HIDDEN_FOR_ALL = ("certifications",)
+HIDDEN_FOR_STUDENTS = ("jobs", "statistics")
 
 
 def is_student() -> bool:
@@ -51,14 +54,37 @@ def _deny():
 @frappe.whitelist(allow_guest=True)
 def get_sidebar_settings():
 	settings = lms_api.get_sidebar_settings()
-	if not settings or not is_student():
+	if not settings:
 		return settings
+	hidden = HIDDEN_FOR_ALL + (HIDDEN_FOR_STUDENTS if is_student() else ())
 	for row in settings.get("sidebar_rows") or []:
-		if row.get("name1") in HIDDEN_FOR_STUDENTS:
+		if row.get("name1") in hidden:
 			row["hidden"] = 1
-	for key in HIDDEN_FOR_STUDENTS:
+	for key in hidden:
 		settings[key] = 0
+	if _is_reviewer():
+		# Admins review student sign ups on /student-approvals (signup.py). The row
+		# lands in the sidebar's "More" group, like any Route row.
+		settings.setdefault("sidebar_rows", []).append(
+			{
+				"name": "rk-student-approvals",
+				"name1": "student_approvals",
+				"item_type": "Route",
+				"is_standard": 0,
+				"hidden": 0,
+				"label": "ශිෂ්‍ය අනුමැතිය",
+				"icon": "UserCheck",
+				"to": "/student-approvals",
+				"open_in_new_window": 0,
+			}
+		)
 	return settings
+
+
+def _is_reviewer() -> bool:
+	from rukman_classes.signup import is_reviewer
+
+	return frappe.session.user != "Guest" and is_reviewer()
 
 
 # Courses and batches: enrolled only ----------------------------------------
@@ -99,7 +125,40 @@ def get_batch_count(filters=None):
 	return lms_utils.get_batch_count(filters=filters)
 
 
-# Certifications, jobs, statistics: closed for students ---------------------
+# Certifications: closed for everyone ----------------------------------------
+
+
+def _closed(original):
+	def wrapper(*args, **kwargs):
+		_deny()
+
+	wrapper.__name__ = original.__name__
+	wrapper.__doc__ = original.__doc__
+	return frappe.whitelist(allow_guest=True)(wrapper)
+
+
+get_certified_participants = _closed(lms_api.get_certified_participants)
+get_certification_categories = _closed(lms_api.get_certification_categories)
+
+
+def no_certification(doc, method=None):
+	"""doc_events validate hook: certificates stay off on courses and batches."""
+	for field in ("enable_certification", "paid_certificate", "certification"):
+		if doc.meta.has_field(field):
+			doc.set(field, 0)
+
+
+def switch_off_certification():
+	"""Turn certificates off on every existing course and batch.
+
+	Run with: bench --site <site> execute rukman_classes.access.switch_off_certification
+	"""
+	frappe.db.sql("update `tabLMS Course` set enable_certification = 0, paid_certificate = 0")
+	frappe.db.sql("update `tabLMS Batch` set certification = 0")
+	frappe.db.commit()
+
+
+# Jobs, statistics: closed for students ---------------------------------------
 
 
 def _staff_only(original):
@@ -113,8 +172,6 @@ def _staff_only(original):
 	return frappe.whitelist(allow_guest=True)(wrapper)
 
 
-get_certified_participants = _staff_only(lms_api.get_certified_participants)
-get_certification_categories = _staff_only(lms_api.get_certification_categories)
 get_job_opportunities = _staff_only(lms_api.get_job_opportunities)
 get_job_opportunities_count = _staff_only(lms_api.get_job_opportunities_count)
 get_chart_details = _staff_only(lms_api.get_chart_details)

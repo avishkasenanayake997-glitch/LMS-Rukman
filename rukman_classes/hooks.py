@@ -315,3 +315,13 @@ override_whitelisted_methods = {
 	"lms.lms.utils.get_chart_data": "rukman_classes.access.get_chart_data",
 	"lms.lms.utils.get_course_completion_data": "rukman_classes.access.get_course_completion_data",
 }
+
+# Certificates are not used: keep them off on every course and batch (access.py)
+doc_events = {
+	"LMS Course": {"validate": "rukman_classes.access.no_certification"},
+	"LMS Batch": {"validate": "rukman_classes.access.no_certification"},
+}
+
+# Student sign up (signup.py, www/login.html): our form replaces Frappe's email-only one.
+signup_form_template = "rukman_classes/templates/signup.html"
+override_whitelisted_methods["frappe.core.doctype.user.user.sign_up"] = "rukman_classes.signup.block_frappe_sign_up"

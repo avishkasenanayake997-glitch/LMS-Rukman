@@ -73,3 +73,38 @@ body{font-family:"Poppins","Noto Sans Sinhala",system-ui,sans-serif!important;co
   .rk-form .page-card{padding:26px 20px!important}
 }
 @media(prefers-reduced-motion:reduce){.rk-login *{animation:none!important;transition:none!important}}
+
+/* ---- Student sign-up form (templates/signup.html) */
+/* While the sign-up section is open the form side gets more room and the card widens to two columns. */
+.rk-login:has(section.for-signup[style*="block"]){grid-template-columns:.8fr 1.2fr}
+.rk-form:has(section.for-signup[style*="block"])>div,
+.rk-form section.for-signup .page-card{max-width:760px!important}
+.rk-signup .hidden{display:none!important}
+.rk-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.rk-grid .form-group{min-width:0}
+.rk-span2{grid-column:1/-1}
+.rk-req{color:#ff6b6b;font-weight:700}
+.rk-opt{color:var(--rk-mut);font-size:12px;font-weight:400;opacity:.8}
+.rk-label-row{display:flex!important;justify-content:space-between;align-items:center;gap:8px}
+.rk-check{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+.rk-check input{accent-color:#ffb703;width:14px;height:14px;margin:0}
+/* Photo picker styled like an input. */
+.rk-photo-pick{display:flex!important;align-items:center;gap:10px;width:100%;height:48px;padding:0 12px;border-radius:12px;border:1.5px dashed rgba(255,248,236,.2);background:rgba(0,0,0,.35);cursor:pointer;font-size:14px!important;font-weight:500!important;overflow:hidden;transition:border-color .2s}
+.rk-photo-pick:hover{border-color:var(--rk-yellow)}
+.rk-photo-pick input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.rk-photo-text{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk-photo-preview{flex:none;width:32px;height:32px;border-radius:50%;background:center/cover no-repeat rgba(255,214,10,.12);border:1.5px solid var(--rk-line)}
+.rk-photo-preview:not(.has-photo)::before{content:"📷";display:grid;place-items:center;height:100%;font-size:14px}
+.rk-photo-preview.has-photo{border-color:var(--rk-yellow)}
+/* Password with the eye inside the input. */
+.rk-pw{position:relative;width:100%}
+.rk-pw .form-control{padding-right:44px!important}
+.rk-eye{position:absolute!important;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;background:none!important;border:0!important;box-shadow:none!important;cursor:pointer;opacity:.55;font-size:16px;line-height:1;padding:0;border-radius:8px}
+.rk-eye:hover{opacity:1;background:rgba(255,255,255,.06)!important}
+.rk-signup-done{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0}
+.rk-done-icon{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;color:#14040a;background:var(--rk-yellow)}
+.rk-signup-done h5{margin:0;font-size:20px;font-weight:800}
+.rk-signup-done p{margin:0;color:var(--rk-mut);font-size:14px;line-height:1.6}
+@media(max-width:1100px){.rk-login:has(section.for-signup[style*="block"]){grid-template-columns:.6fr 1.4fr}}
+@media(max-width:900px){.rk-login:has(section.for-signup[style*="block"]){grid-template-columns:1fr}}
+@media(max-width:600px){.rk-grid{grid-template-columns:1fr}.rk-span2{grid-column:auto}}
